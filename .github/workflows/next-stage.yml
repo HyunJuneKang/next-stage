@@ -45,6 +45,7 @@ jobs:
           fi
           node quest/build.mjs --release
           node quest/validate.mjs
+          cp NEXT-STAGE-demo.mp4 dist/demo.mp4
       - name: Save only verified aggregates and prices
         run: |
           git config user.name "github-actions[bot]"

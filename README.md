@@ -1,5 +1,7 @@
 # NEXT STAGE · 친구랑 오늘 무슨 게임 할까?
 
+[54초 시연 영상 보기](https://hyunjunekang.github.io/next-stage/demo.mp4) · 2026년 12월 27일 측정판 · 한국어 자막과 게임 효과음
+
 [게임 시작](https://hyunjunekang.github.io/next-stage/) · [PC 게임 도감](https://hyunjunekang.github.io/next-stage/category/pc/) · [두 주 비교](https://hyunjunekang.github.io/next-stage/question/gaming-pc-best-general-2/)
 
 오늘 모인 1~100명의 인원을 정하고 세 장면에서 행동을 고릅니다. 키보드 1·2·3도 사용할 수 있습니다. 결과에서 인원을 한 명씩 조절하거나 같은 번호로 다른 주를 모험해 보세요. 한 방에 들어갈 수 없는 단체에는 팀 분할안과 별도 파티 게임을 제시합니다.
