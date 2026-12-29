@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {pathToFileURL} from 'node:url';
 const titles=JSON.parse(fs.readFileSync('quest/titles.json','utf8'));
@@ -9,6 +10,7 @@ for(const g of titles.rows){
  const id=g.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  for(const a of [g.name,...g.aliases,...(id==='peak'?['피크 (게임)']:[])])ids.set(norm(a),id);
 }
+const catalogVersion=createHash('sha256').update(JSON.stringify([...ids])).digest('hex').slice(0,12);
 export function parse(j,week){
  if(j.question?.slug!==slug||j.week_start!==week||!Array.isArray(j.responses))throw Error('질문 또는 측정 주 불일치');
  const answers=j.responses.filter(a=>a.status==='ok');
@@ -20,7 +22,7 @@ export function parse(j,week){
   for(const id of picked)votes[id]=(votes[id]||0)+1;
  }
  if(Object.keys(votes).length<4)throw Error('확인 가능한 게임 부족');
- return {week,models:answers.length,votes};
+ return {week,models:answers.length,votes,catalogVersion};
 }
 export function windowsOf(history){
  if(history.length!==5)throw Error('5주 기록 필요');
@@ -56,7 +58,7 @@ export async function sync(key,request=fetch){
  if(weeks.length!==5||weeks.at(-1)<old.at(-1)?.week)throw Error('측정 주 부족 또는 역행');
  const next=[];
  for(const week of weeks){
-  const prev=old.find(r=>r.week===week);
+  const prev=old.find(r=>r.week===week&&r.catalogVersion===catalogVersion);
   if(prev){next.push(prev);continue}
   const scratch='private/question-'+week+'.json';
   const j=fs.existsSync(scratch)?JSON.parse(fs.readFileSync(scratch,'utf8')):await get('questions/'+slug+'/results?language=ko&week='+week);

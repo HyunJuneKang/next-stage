@@ -21,7 +21,7 @@ for(const w of [8,9])for(let n=1;n<=100;n++)for(let i=0;i<27;i++){
  for(const g of run.ranked){
   assert(g.players.includes(Math.floor(n/teams))&&g.players.includes(Math.ceil(n/teams)));
   assert(d.editions[w].counts[g.id]>0);
-  assert(g.price.price>0&&g.price.price<=g.price.base);
+  assert(g.price.price>=0&&g.price.price<=g.price.base);
  }
  assert.equal(run.steps.length,3);
  if(n===4)endings[w-8].push(run.top.id);

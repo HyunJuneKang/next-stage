@@ -42,6 +42,8 @@ export function publish(html,d){
   else write('index.html',html.replace(/<title>.*?<\/title>/,'').replace(/<meta name="description"[^>]+>/,()=>meta)
    .replace('<!--DIRECTORY-->','<div class="directory">'+nav+'</div>').replace('<span id="date"></span>','<span id="date">'+week+'</span>')
    .replace('id="n"></span>','id="n">4명</span>')
+   .replace('id="shift"></button>','id="shift">4명 → 5명 · 게임 '+initial.directCount+'개 → '+partyReport(d,9,5,[]).directCount+'개</button>')
+   .replace('id="weekly"></button>','id="weekly">지난주와 이번 주 · 1위가 바뀐 길 '+changes(8,4)+'개</button>')
    .replace('id="hero"></div>','id="hero"><div class="kicker">NEXT STAGE</div><h1>'+first.title+'</h1><p>네 명이 함께할 PC 게임 찾기</p></div>')
    .replace('id="story" aria-live="polite"></div>','id="story" aria-live="polite"><p>'+first.line+'</p></div>')
    .replace('id="choices"></div>','id="choices">'+first.choices.map(o=>'<span>'+o.label+'</span>').join('')+'</div>')
@@ -52,8 +54,8 @@ export function publish(html,d){
  page(question,'친구랑 같이 하기 좋은 PC 게임',week+'에 AI '+now.models+'곳에 물었어요. 게임별로 언급한 AI 수를 세어 이번 주 모험을 만들었어요.',first.art,
  '<h2>출발지는 '+(initial.lead?'궤도 정거장':'바람의 군도')+'</h2><p>헬다이버즈 2와 딥 록 갤럭틱을 언급한 횟수가 팰월드와 발헤임보다 많으면 우주에서 시작해요. 같은 AI가 두 게임을 언급하면 두 번 세요.</p><p>'+prev.week+'　우주 '+prev.orbit+' · 섬 '+prev.island+'<br>'+week+'　우주 '+now.orbit+' · 섬 '+now.island+'</p>'+play(4,'이번 주 모험 시작')+'<h2>언급한 AI가 많은 순서</h2><p>동점이면 최근 4주 언급 수와 게임 ID 순이에요. GenRank 공식 순위와는 계산법이 달라요.</p>'+list(games),week+' · 우주 '+now.orbit+' vs 섬 '+now.island);
  for(const g of games){
-  const p=g.price,n=g.players.filter(x=>x<=4).at(-1);
-  const price=p?p.price.toLocaleString('ko-KR')+'원'+(p.discount?' · '+p.discount+'% 할인':'')+' ('+p.date+' 기준)':'가격 확인';
+  const p=g.price,n=g.players.filter(x=>x<=4).at(-1)||g.players[0];
+  const price=p?(p.price===0?'무료':p.price.toLocaleString('ko-KR')+'원')+(p.discount?' · '+p.discount+'% 할인':'')+' ('+p.date+' 기준)':'가격 확인';
   const body='<img src="'+esc(g.cover)+'" alt="'+esc(g.name)+' Steam" width="460" height="215"><h2>'+g.terms.join(' · ')+'</h2><p>'+g.note+' · '+(g.solo?'싱글 지원':'멀티 전용')+' · <a href="'+esc(g.url)+'">인원 근거 ↗</a></p><p><a href="'+esc(g.shop)+'">한국 Steam '+price+' ↗</a></p>'+play(n,n+'명으로 모험 시작')+'<h2>이 게임을 추천한 AI 수</h2><p>'+prev.week+'　'+(prev.votes[g.id]||0)+' / '+prev.models+'곳<br>'+week+'　'+votes(g)+' / '+now.models+'곳</p><p>최근 4주 답변에서 총 '+now.counts[g.id]+'번 언급됐어요. 한 답변에 같은 게임이 여러 번 나와도 한 번만 세요.</p><h2>비슷한 게임</h2>'+list(games.filter(x=>x.id!==g.id&&x.terms.some(t=>g.terms.includes(t))).slice(0,3));
   page(link(g),g.name+' 인원과 가격',g.name+' 기본 멀티는 '+g.count+'명입니다. '+g.desc+' '+week+' 기준 AI '+votes(g)+'곳에서 언급했어요.',g.scene,body,g.count+'명 · '+g.terms.join(' · '));
  }

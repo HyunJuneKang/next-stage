@@ -37,16 +37,16 @@ const tags={
 };
 const prices=JSON.parse(read('prices.json'));
 const storeLinks=JSON.parse(read('store-links.json'));
-const games=catalog.rows.filter(g=>tags[slug(g)]).map(g=>{
- const id=slug(g),[symbol,terms,desc,scene]=tags[id];
- if(!ranks[id]||ranks[id].length!==10)throw Error('Missing weekly series '+id);
- const app=id==='split-fiction'?2001120:Number(g.evidence[0].split('/app/')[1].split('/')[0]);
- const solo=!['it-takes-two','split-fiction','helldivers-2'].includes(id);
- return {id,name:g.name,terms:terms.split(' '),symbol,desc,scene,r:ranks[id],url:g.evidence[0],note:g.note,count:g.count,
+const games=catalog.rows.map(g=>{
+ const id=slug(g),[symbol,terms,desc,scene]=tags[id]||[g.scene,g.terms,g.desc,g.scene];
+ const app=g.app||(id==='split-fiction'?2001120:Number(g.evidence[0].split('/app/')[1].split('/')[0]));
+ const solo=g.solo??!['it-takes-two','split-fiction','helldivers-2'].includes(id);
+ if(!prices[app]||!storeLinks[app]||!terms||!desc||!scene)throw Error('Missing title data '+id);
+ return {id,name:g.name,terms:terms.split(' '),symbol,desc,scene,r:ranks[id]||Array(10).fill(null),url:g.app?g.evidence.at(-1):g.evidence[0],note:g.note,count:g.count,
   solo,shop:'https://store.steampowered.com/app/'+app+'/?cc=kr&l=koreana',price:prices[app],cover:storeLinks[app],
   players:Array.from({length:32},(_,i)=>i+1).filter(n=>n===1?solo:party.includes(g,n))};
 });
-if(games.length!==16)throw Error('Expected 16 titles');
+if(new Set(games.map(g=>g.id)).size!==games.length)throw Error('Duplicate game');
 const archive=JSON.parse(read('dates.json')),windows=windowsOf(JSON.parse(read('editions.json')));
 const editions={8:windows[0],9:windows[1]};
 for(const g of games){

@@ -97,7 +97,7 @@ function recommend(data,week,n,path,server=false){
   const rank=g.r[week], matching=steps.map(o=>o.terms.filter(t=>g.terms.includes(t)));
   const bonus=matching.filter((s,i)=>s.includes(steps[i].star)).length;
   const affinity=matching.reduce((sum,s,i)=>sum+s.length*(i+1),bonus);
-  const mode=n===1?{count:'1',note:'싱글플레이',desc:soloText[g.id]}:g.id==='palworld'&&n>4?{count:'5-32',note:'전용 서버 필요'}:{};
+  const mode=n===1?{count:'1',note:'싱글플레이',desc:soloText[g.id]||g.desc}:g.id==='palworld'&&n>4?{count:'5-32',note:'전용 서버 필요'}:{};
   return {...g,...mode,rank,bonus,votes:ed.votes[g.id]||0,officialRank:g.official[data.archive.indexOf(ed.week)],affinity,termsHit:[...new Set(matching.flat())]};
  }).sort((a,b)=>b.affinity-a.affinity||a.rank-b.rank||a.id.localeCompare(b.id));
  const ranked=steps.length?all.filter(g=>g.affinity>0):all;

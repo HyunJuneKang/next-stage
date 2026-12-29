@@ -269,6 +269,401 @@
         "https://store.playstation.com/en-us/product/UP2107-PPSA02069_00-0850008096217651/"
       ],
       "groups": "F"
+    },
+    {
+      "name": "REANIMAL",
+      "aliases": [
+        "리애니멀",
+        "REANIMAL (콘텐츠)"
+      ],
+      "count": "2",
+      "note": "온라인 멀티",
+      "solo": true,
+      "app": 2129530,
+      "terms": "위험 잠입 모험 조사",
+      "desc": "어둠에 잠긴 섬에서 실종된 친구들을 찾아요.",
+      "scene": "haunt",
+      "evidence": [
+        "https://store.steampowered.com/app/2129530/",
+        "https://www.playstation.com/en-us/games/reanimal/"
+      ]
+    },
+    {
+      "name": "Core Keeper",
+      "aliases": [
+        "코어 키퍼"
+      ],
+      "count": "2-8",
+      "note": "온라인 멀티",
+      "solo": true,
+      "app": 1621690,
+      "terms": "채굴 탐사 건축 재배",
+      "desc": "땅속에 기지를 짓고 고대 유물의 비밀을 풀어요.",
+      "scene": "cave",
+      "evidence": [
+        "https://store.steampowered.com/app/1621690/"
+      ]
+    },
+    {
+      "name": "PICO PARK 2",
+      "aliases": [
+        "피코파크 2"
+      ],
+      "count": "2-8",
+      "note": "온라인 멀티",
+      "solo": false,
+      "app": 2644470,
+      "terms": "호흡 장치 논리 돌파",
+      "desc": "열쇠를 찾아 한 명도 빠짐없이 문을 통과해요.",
+      "scene": "gear",
+      "evidence": [
+        "https://store.steampowered.com/app/2644470/"
+      ]
+    },
+    {
+      "name": "Left 4 Dead 2",
+      "aliases": [
+        "레프트 4 데드 2",
+        "L4D2"
+      ],
+      "count": "2-4",
+      "note": "캠페인",
+      "solo": true,
+      "app": 550,
+      "terms": "위험 전투 돌파 생존",
+      "desc": "좀비 떼를 뚫고 다음 안전실까지 이동해요.",
+      "scene": "haunt",
+      "evidence": [
+        "https://store.steampowered.com/app/550/"
+      ]
+    },
+    {
+      "name": "Party Animals",
+      "aliases": [
+        "파티 애니멀즈"
+      ],
+      "count": "2-8",
+      "note": "커스텀 방",
+      "solo": true,
+      "app": 1260320,
+      "terms": "생물 전투 호흡 돌파",
+      "desc": "동물 친구들과 뒤엉켜 마지막까지 버텨요.",
+      "scene": "town",
+      "evidence": [
+        "https://store.steampowered.com/app/1260320/",
+        "https://play.xbox.com/products/9MZ08RDQ4DM1/party-animals"
+      ]
+    },
+    {
+      "name": "Monster Hunter Wilds",
+      "aliases": [
+        "몬스터 헌터 와일즈",
+        "몬스터헌터 와일즈"
+      ],
+      "count": "2-4",
+      "note": "사냥 파티",
+      "solo": true,
+      "app": 2246340,
+      "terms": "생물 전투 채집 작전",
+      "desc": "흔적을 따라 거대한 몬스터를 사냥해요.",
+      "scene": "wild",
+      "evidence": [
+        "https://store.steampowered.com/app/2246340/",
+        "https://blog.playstation.com/?p=397545"
+      ]
+    },
+    {
+      "name": "Street Fighter 6",
+      "aliases": [
+        "스트리트 파이터 6"
+      ],
+      "count": "2",
+      "note": "1대1 대전",
+      "solo": true,
+      "app": 1364780,
+      "terms": "전투 돌파 작전",
+      "desc": "상대의 빈틈을 읽고 결정적인 일격을 날려요.",
+      "scene": "fire",
+      "evidence": [
+        "https://store.steampowered.com/app/1364780/",
+        "https://www.xbox.com/en-US/games/store/x/9NM79B7N9JM6"
+      ]
+    },
+    {
+      "name": "A Way Out",
+      "aliases": [
+        "어 웨이 아웃"
+      ],
+      "count": "2",
+      "note": "2인 전용",
+      "solo": false,
+      "app": 1222700,
+      "terms": "이야기 잠입 호흡 돌파",
+      "desc": "두 죄수가 한팀이 되어 감옥을 탈출해요.",
+      "scene": "tower",
+      "evidence": [
+        "https://store.steampowered.com/app/1222700/"
+      ]
+    },
+    {
+      "name": "Pummel Party",
+      "aliases": [
+        "펌멜 파티",
+        "퍼멀 파티"
+      ],
+      "count": "4-8",
+      "note": "파티 모드",
+      "solo": true,
+      "app": 880940,
+      "terms": "전투 장치 모험",
+      "desc": "보드판에서 아이템과 미니게임으로 승부해요.",
+      "scene": "town",
+      "evidence": [
+        "https://store.steampowered.com/app/880940/"
+      ]
+    },
+    {
+      "name": "Unsolved Case",
+      "aliases": [
+        "언솔브드 케이스"
+      ],
+      "count": "2",
+      "note": "2인 전용",
+      "solo": false,
+      "app": 2084050,
+      "terms": "단서 조사 논리 호흡",
+      "desc": "각자 다른 증거를 말로 맞춰 사건을 해결해요.",
+      "scene": "tower",
+      "evidence": [
+        "https://store.steampowered.com/app/2084050/"
+      ]
+    },
+    {
+      "name": "PowerWash Simulator 2",
+      "aliases": [
+        "파워워시 시뮬레이터 2"
+      ],
+      "count": "2-4",
+      "note": "온라인 협동",
+      "solo": true,
+      "app": 2968420,
+      "terms": "휴식 생활 호흡 장치",
+      "desc": "고압 세척기로 구석구석 묵은 때를 벗겨요.",
+      "scene": "town",
+      "evidence": [
+        "https://store.steampowered.com/app/2968420/"
+      ]
+    },
+    {
+      "name": "Goose Goose Duck",
+      "aliases": [
+        "구스구스덕"
+      ],
+      "count": "7-16",
+      "note": "7인부터 추천",
+      "solo": false,
+      "app": 1568590,
+      "terms": "잠입 조사 단서 작전",
+      "desc": "임무를 하면서 무리에 섞인 오리를 추리해요.",
+      "scene": "island",
+      "evidence": [
+        "https://store.steampowered.com/app/1568590/"
+      ]
+    },
+    {
+      "name": "Bread & Fred",
+      "aliases": [
+        "브레드와 프레드"
+      ],
+      "count": "2",
+      "note": "온라인 멀티",
+      "solo": true,
+      "app": 1607680,
+      "terms": "등반 호흡 돌파",
+      "desc": "밧줄을 당기고 뛰어서 눈 덮인 정상에 올라요.",
+      "scene": "sky",
+      "evidence": [
+        "https://store.steampowered.com/app/1607680/"
+      ]
+    },
+    {
+      "name": "Chained Together",
+      "aliases": [
+        "체인드 투게더"
+      ],
+      "count": "2-4",
+      "note": "온라인 멀티",
+      "solo": true,
+      "app": 2567870,
+      "terms": "호흡 등반 모험",
+      "desc": "사슬에 묶인 채 발판을 건너 높은 곳으로 올라요.",
+      "scene": "sky",
+      "evidence": [
+        "https://store.steampowered.com/app/2567870/"
+      ]
+    },
+    {
+      "name": "Borderlands 4",
+      "aliases": [
+        "보더랜드 4"
+      ],
+      "count": "2-4",
+      "note": "온라인 멀티",
+      "solo": true,
+      "app": 1285190,
+      "terms": "전투 수집 탐사 돌파",
+      "desc": "미지의 행성에서 총을 모으고 적진을 돌파해요.",
+      "scene": "orbit",
+      "evidence": [
+        "https://store.steampowered.com/app/1285190/"
+      ]
+    },
+    {
+      "name": "Grounded 2",
+      "aliases": [
+        "그라운디드 2"
+      ],
+      "count": "2-4",
+      "note": "온라인 협동",
+      "solo": true,
+      "app": 2661300,
+      "terms": "생존 생물 건축 탐사",
+      "desc": "곤충만큼 작아져 공원에 피난처를 지어요.",
+      "scene": "wild",
+      "evidence": [
+        "https://store.steampowered.com/app/2661300/"
+      ]
+    },
+    {
+      "name": "The Past Within",
+      "aliases": [
+        "더 패스트 위딘"
+      ],
+      "count": "2",
+      "note": "2인 전용",
+      "solo": false,
+      "app": 1515210,
+      "terms": "이야기 논리 장치 단서",
+      "desc": "과거와 미래의 단서를 서로에게 전해 퍼즐을 풀어요.",
+      "scene": "gear",
+      "evidence": [
+        "https://store.steampowered.com/app/1515210/"
+      ]
+    },
+    {
+      "name": "Alien Swarm: Reactive Drop",
+      "aliases": [
+        "에일리언 스웜: 리액티브 드롭"
+      ],
+      "count": "2-8",
+      "note": "전술 협동",
+      "solo": true,
+      "app": 563560,
+      "terms": "전투 지원 작전 생존",
+      "desc": "서로의 사각을 지키며 외계 생물에 맞서요.",
+      "scene": "orbit",
+      "evidence": [
+        "https://store.steampowered.com/app/563560/"
+      ]
+    },
+    {
+      "name": "Terraria",
+      "aliases": [
+        "테라리아"
+      ],
+      "count": "2-8",
+      "note": "8인 설정 기준",
+      "solo": true,
+      "app": 105600,
+      "terms": "건축 채굴 탐사 채집",
+      "desc": "땅을 파고 보물을 찾아 나만의 세계를 지어요.",
+      "scene": "cave",
+      "evidence": [
+        "https://store.steampowered.com/app/105600/",
+        "https://terraria.wiki.gg/wiki/Server"
+      ]
+    },
+    {
+      "name": "Project Zomboid",
+      "aliases": [
+        "프로젝트 좀보이드"
+      ],
+      "count": "2-8",
+      "note": "8인 서버 기준",
+      "solo": true,
+      "app": 108600,
+      "terms": "위험 생존 채집 건축",
+      "desc": "좀비를 피해 식량을 비축하고 은신처를 지켜요.",
+      "scene": "forest",
+      "evidence": [
+        "https://store.steampowered.com/app/108600/",
+        "https://projectzomboid.com/blog/keys/"
+      ]
+    },
+    {
+      "name": "Warframe",
+      "aliases": [
+        "워프레임"
+      ],
+      "count": "2-4",
+      "note": "일반 분대",
+      "solo": true,
+      "app": 230410,
+      "terms": "작전 전투 돌파 수집",
+      "desc": "특수 능력을 조합해 우주 곳곳의 임무를 완수해요.",
+      "scene": "orbit",
+      "evidence": [
+        "https://store.steampowered.com/app/230410/"
+      ]
+    },
+    {
+      "name": "Overcooked! All You Can Eat",
+      "aliases": [
+        "오버쿡드 올 유 캔 잇"
+      ],
+      "count": "2-4",
+      "note": "온라인 멀티",
+      "solo": true,
+      "app": 1243830,
+      "terms": "요리 호흡 운반 장치",
+      "desc": "시시각각 바뀌는 주방에서 주문을 완성해요.",
+      "scene": "town",
+      "evidence": [
+        "https://store.steampowered.com/app/1243830/",
+        "https://www.team17.com/news/overcooked-all-you-can-eat-updated-faqs"
+      ]
+    },
+    {
+      "name": "Content Warning",
+      "aliases": [
+        "콘텐츠 워닝"
+      ],
+      "count": "2-4",
+      "note": "온라인 멀티",
+      "solo": false,
+      "app": 2881650,
+      "terms": "위험 조사 운반 탐사",
+      "desc": "괴물을 카메라에 담고 영상을 무사히 가져와요.",
+      "scene": "haunt",
+      "evidence": [
+        "https://store.steampowered.com/app/2881650/"
+      ]
+    },
+    {
+      "name": "Satisfactory",
+      "aliases": [
+        "새티스팩토리"
+      ],
+      "count": "2-4",
+      "note": "4인 기준",
+      "solo": true,
+      "app": 526870,
+      "terms": "건축 장치 운반 채굴",
+      "desc": "광물을 나르는 컨베이어로 공장을 자동화해요.",
+      "scene": "gear",
+      "evidence": [
+        "https://store.steampowered.com/app/526870/"
+      ]
     }
   ]
 }

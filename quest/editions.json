@@ -5,19 +5,34 @@
     "votes": {
       "it-takes-two": 7,
       "split-fiction": 3,
+      "a-way-out": 2,
       "portal-2": 4,
       "helldivers-2": 2,
       "deep-rock-galactic": 3,
       "baldur-s-gate-3": 2,
+      "monster-hunter-wilds": 1,
+      "borderlands-4": 1,
       "overcooked-2": 4,
       "peak": 3,
       "r-e-p-o": 2,
       "lethal-company": 6,
+      "powerwash-simulator-2": 1,
       "valheim": 3,
+      "grounded-2": 1,
       "palworld": 4,
+      "satisfactory": 1,
       "phasmophobia": 4,
-      "stardew-valley": 4
-    }
+      "stardew-valley": 4,
+      "left-4-dead-2": 3,
+      "content-warning": 1,
+      "pummel-party": 1,
+      "terraria": 2,
+      "pico-park-2": 1,
+      "goose-goose-duck": 1,
+      "unsolved-case": 1,
+      "alien-swarm-reactive-drop": 1
+    },
+    "catalogVersion": "639d6c97e624"
   },
   {
     "week": "2026-12-06",
@@ -25,6 +40,7 @@
     "votes": {
       "it-takes-two": 5,
       "split-fiction": 4,
+      "a-way-out": 1,
       "helldivers-2": 3,
       "deep-rock-galactic": 3,
       "overcooked-2": 5,
@@ -34,11 +50,19 @@
       "peak": 1,
       "valheim": 3,
       "palworld": 2,
+      "monster-hunter-wilds": 1,
       "baldur-s-gate-3": 1,
       "portal-2": 3,
+      "warframe": 1,
+      "bread-fred": 1,
       "stardew-valley": 5,
-      "plateup": 1
-    }
+      "overcooked-all-you-can-eat": 1,
+      "plateup": 1,
+      "pico-park-2": 1,
+      "terraria": 1,
+      "left-4-dead-2": 1
+    },
+    "catalogVersion": "639d6c97e624"
   },
   {
     "week": "2026-12-13",
@@ -48,17 +72,24 @@
       "split-fiction": 4,
       "helldivers-2": 1,
       "deep-rock-galactic": 4,
+      "monster-hunter-wilds": 1,
       "baldur-s-gate-3": 2,
       "valheim": 5,
+      "grounded-2": 1,
       "palworld": 2,
       "lethal-company": 5,
       "peak": 3,
       "r-e-p-o": 2,
       "overcooked-2": 5,
+      "party-animals": 1,
+      "warframe": 1,
+      "goose-goose-duck": 1,
+      "the-past-within": 1,
       "stardew-valley": 4,
       "portal-2": 3,
       "phasmophobia": 1
-    }
+    },
+    "catalogVersion": "639d6c97e624"
   },
   {
     "week": "2026-12-20",
@@ -68,6 +99,7 @@
       "split-fiction": 3,
       "helldivers-2": 3,
       "deep-rock-galactic": 2,
+      "monster-hunter-wilds": 1,
       "lethal-company": 5,
       "r-e-p-o": 1,
       "peak": 2,
@@ -77,10 +109,13 @@
       "baldur-s-gate-3": 1,
       "stardew-valley": 3,
       "plateup": 1,
+      "warframe": 1,
       "portal-2": 2,
       "overcooked-2": 3,
-      "don-t-starve-together": 1
-    }
+      "don-t-starve-together": 1,
+      "party-animals": 1
+    },
+    "catalogVersion": "639d6c97e624"
   },
   {
     "week": "2026-12-27",
@@ -88,19 +123,32 @@
     "votes": {
       "it-takes-two": 3,
       "split-fiction": 2,
+      "reanimal": 1,
       "helldivers-2": 3,
       "deep-rock-galactic": 3,
+      "monster-hunter-wilds": 1,
       "lethal-company": 6,
       "peak": 2,
       "r-e-p-o": 1,
       "valheim": 2,
       "palworld": 3,
+      "grounded-2": 1,
       "overcooked-2": 5,
+      "powerwash-simulator-2": 1,
+      "warframe": 1,
       "phasmophobia": 1,
+      "terraria": 1,
+      "left-4-dead-2": 1,
       "portal-2": 1,
       "baldur-s-gate-3": 1,
+      "core-keeper": 1,
+      "project-zomboid": 1,
       "don-t-starve-together": 1,
+      "party-animals": 1,
+      "street-fighter-6": 1,
+      "pico-park-2": 1,
       "stardew-valley": 1
-    }
+    },
+    "catalogVersion": "639d6c97e624"
   }
 ]

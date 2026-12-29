@@ -53,6 +53,99 @@
  function sound(kind){fx.play(['report','share','compare'][kind]||'report')}
  function toast(text){$('toast').textContent=text;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',2500)}
  function show(t,html){$('heading').textContent=t;$('panel').innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0}
+ // A weekly record contains only local IDs, numbers and a measurement date.
+ const logKey='next-stage:checkpoint:v1', runs=new Map();
+ let guide=null;
+ function savedRun(){
+  try{
+   const s=JSON.parse(localStorage.getItem(logKey));
+   if(s&&validCount(s.n)&&typeof s.p==='string'&&/^[012]{3}$/.test(s.p)&&typeof s.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(s.date)&&data.games.some(g=>g.id===s.id))return s;
+  }catch{}
+  return null;
+ }
+ function trail(w,size){
+  const key=[w,size,server].join('/');
+  if(!runs.has(key)){
+   const arr=Array.from({length:27},(_,i)=>{
+    const p=Array.from(i.toString(3).padStart(3,'0'),Number);
+    const play=partyReport(data,w,size,p,server);
+    return {p,top:play.top,split:play.split,bySize:play.bySize};
+   });
+   runs.set(key,arr);
+  }
+  return runs.get(key);
+ }
+ const shifted=()=>n<100?n+1:99;
+ const replaceCount=(a,b)=>a.filter((x,i)=>x.top.id!==b[i].top.id).length;
+ const digits=p=>p.map(v=>Number(v)+1).join(' → ');
+ function strip(){
+  const other=shifted(),next=partyReport(data,week,other,[],server);
+  const label=(run.split||next.split)?'팀을 나누면?':n+'명 → '+other+'명';
+  const count=(run.split||next.split)?(run.split?'한 팀 최대 4명':other+'명부터 분리'):'게임 '+run.directCount+'개 → '+next.directCount+'개';
+  const s=savedRun(),ending=path.length===3;
+  const saved=s&&s.date===data.dates[week]&&s.n===n&&s.p===path.join('')&&!!s.server===server;
+  let note='지난주와 이번 주',value='1위가 바뀐 길 '+replaceCount(trail(8,n),trail(9,n))+'개';
+  if(ending&&!saved){note='다음 주에 비교';value='내 결말 저장'}
+  else if(s){
+   const current=partyReport(data,9,s.n,Array.from(s.p,Number),!!s.server);
+   note=s.n+'인 · '+s.date.slice(5).replace('-','.')+' 기록';
+   value=s.date===data.dates[9]?'저장한 결말 보기':current.top.id===s.id?'이번 주도 1위!':'1위가 바뀌었어!';
+  }
+  $('shift').innerHTML=icon('invite','var(--accent)')+'<span>'+label+'</span><b>'+count+'</b>';
+  $('weekly').innerHTML=icon('star','var(--accent)')+'<span>'+note+'</span><b>'+value+'</b>';
+  $('shift').onclick=()=>{if(!busy)study(false)};
+  $('weekly').onclick=()=>{
+   if(busy)return;
+   if(ending&&!saved){
+    const entry={n,p:path.join(''),id:run.top.id,date:data.dates[week],server};
+    try{localStorage.setItem(logKey,JSON.stringify(entry))}catch{show('저장할 수 없어요','<p>이 브라우저에서 사이트 저장 공간을 허용해 주세요.</p>');return}
+    strip();record(entry,true);
+   }else if(s)record(s);else study(true);
+  };
+  if(guide&&guide.slice(0,path.length)!==path.join(''))guide=null;
+  if(guide&&path.length<3){
+   const b=$('choices').children[+guide[path.length]];
+   b.classList.add('guided');
+   $('story').querySelector('small').textContent='도전 경로  /  '+digits([...guide]);
+  }
+ }
+ function pair(left,a,right,b){
+  return '<div class="logPair">'+[[left,a],[right,b]].map(([label,g])=>'<div><small>'+label+'</small>'+storeThumb(g,true)+'<b>'+g.name+'</b></div>').join('')+'</div>';
+ }
+ function follow(code,count,w,allow){
+  transition(()=>{n=count;week=w;server=allow;path=[];guide=code;window.scrollTo({top:0,behavior:'instant'})},2);
+ }
+ function study(weekly){
+  const x=weekly?8:week,y=weekly?9:week,m=weekly?n:shifted();
+  const a=trail(x,n),b=trail(y,m),diff=replaceCount(a,b);
+  const changed=(o,i)=>o.top.id!==b[i].top.id;
+  let i=path.length===3?parseInt(path.join(''),3):-1;
+  if(i<0)i=a.findIndex((o,k)=>changed(o,k)&&!o.bySize&&!b[k].bySize);
+  if(i<0)i=Math.max(0,a.findIndex(changed));
+  const title=weekly?'같은 선택, 다른 주':n+'명에서 '+m+'명이 되면?';
+  const label=(w,size)=>data.dates[w].slice(5).replace('-','.')+' · '+size+'명';
+  const code=a[i].p.join(''),mode=o=>o.split?' · 팀별':o.bySize?' · 인원 우선':'';
+  const note=weekly?'같은 인원과 같은 번호로 두 주를 비교했어요.':'인원만 바꾸고 선택 번호는 그대로 두었어요.';
+  show(title,'<p>'+note+' 27가지 중 <b>'+diff+'가지</b>에서 추천 1위가 달라져요.</p>'+
+   '<div class="logHint">'+(path.length===3?'내 선택':'도전 경로')+'　'+digits(a[i].p)+'</div>'+
+   pair(label(x,n)+mode(a[i]),a[i].top,label(y,m)+mode(b[i]),b[i].top)+
+   '<div class="logActions"><button id="follow" class="gold">'+(weekly?'이번 주':m+'명으로')+' 도전하기</button><button class="pill" id="detail">'+(weekly?'세계가 바뀐 이유':'인원 바꾸기')+'</button></div>'+
+   '<small>실제 추천 결과 기준 · 팀 분할 및 인원 우선 포함<br>'+data.dates[x]+(x===y?'':' ~ '+data.dates[y])+' · 출처 '+link(data.url,'GenRank.com')+'</small>');
+  $('follow').onclick=()=>follow(code,m,y,server&&m>=5&&m<=32);
+  $('detail').onclick=weekly?compare:crew;
+ }
+ function record(s,fresh=false){
+  const old=data.games.find(g=>g.id===s.id),current=partyReport(data,9,s.n,Array.from(s.p,Number),!!s.server);
+  const same=s.date===data.dates[9],title=fresh?'결말을 저장했어!':same?'내 모험 기록':current.top.id===s.id?'이번 주에도 1위!':'새로운 1위가 나타났다!';
+  show(title,'<p>'+s.n+'명 · '+digits([...s.p])+(s.server?' · 전용 서버 허용':'')+'</p>'+
+    (same?'<div class="weekPick">'+storeThumb(old,true)+'<span>'+old.name+'</span></div>':pair(s.date,old,data.dates[9],current.top))+
+    '<p>이 브라우저에 마지막으로 저장한 1위를 기억해요. 다음 측정 주에 다시 열면 같은 선택의 새 결과를 보여줘요.</p>'+
+    '<div class="logActions"><button class="gold" id="replay">같은 길 다시 걷기</button><button class="pill" id="weeklyInfo">현재 판 비교</button><button id="forget">기록 지우기</button></div>'+
+    '<small>측정 주 '+s.date+' · 출처 '+link(data.url,'GenRank.com')+'</small>');
+  $('replay').onclick=()=>follow(s.p,s.n,9,!!s.server);
+  $('weeklyInfo').onclick=()=>study(true);
+  $('forget').onclick=()=>{try{localStorage.removeItem(logKey)}catch{}modal.close();strip()};
+ }
  function setUrl(){
   try{history.replaceState(null,'','#w='+week+'&n='+n+'&p='+path.join('')+(server?'&server=1':'')+(selected?'&game='+encodeURIComponent(selected.id):''))}catch{}
  }
@@ -152,7 +245,7 @@
    $('other').onclick=()=>{if(!busy){fx.play('compare');compare()}};
    $('share').onclick=()=>{if(!busy){fx.play('share');share()}};
   }
-  $('back').disabled=!k;$('restart').disabled=!k;
+  $('back').disabled=!k;$('restart').disabled=!k&&!guide;
   $('date').textContent=data.dates[week].replaceAll('-','.');
   const world=data.editions[week];
   $('signal').textContent='우주 '+world.orbit+' · 섬 '+world.island+'　|　★ 태그 +1점';
@@ -173,7 +266,7 @@
    };
   }
   $('why').onclick=explain;
-  paint(art);setUrl();
+  strip();paint(art);setUrl();
  }
  function explain(){
   const {top,all}=run;
@@ -221,7 +314,7 @@
  }
  function changeCount(v){
   if(!validCount(v)||busy)return;
-  transition(()=>{n=v;server=server&&n>=5&&n<=32},1);
+  transition(()=>{n=v;guide=null;server=server&&n>=5&&n<=32},1);
  }
  function crew(){
   show('몇 명이 할까요?','<p>나까지 1~100명</p><div class="buttons" id="partySizes">'+[1,2,3,4,5,6,7,8,9,10,12,15,20,32,50,100].map(v=>'<button class="'+(v===n?'gold':'pill')+'" data-count="'+v+'">'+(v===1?'혼자':v===100?'100명?!':v+'명')+'</button>').join('')+'</div><form id="pickCount"><label for="many">인원 직접 입력</label><input type="number" min="1" max="100" step="1" id="many" required value="'+n+'"><button type="submit" class="gold">적용</button></form><p id="prospect"></p>');
@@ -298,7 +391,7 @@
  };
  $('close').onclick=()=>modal.close();
  $('back').onclick=()=>transition(()=>path.pop(),2);
- $('restart').onclick=$('logo').onclick=()=>transition(()=>path=[],2);
+ $('restart').onclick=$('logo').onclick=()=>transition(()=>{path=[];guide=null},2);
  function soundIcon(){
   const audioOn=fx.on;$('sound').setAttribute('aria-pressed',audioOn);$('sound').setAttribute('aria-label',audioOn?'효과음 끄기':'효과음 켜기');
   $('wave').setAttribute('d',audioOn?'M14 5q4 4 0 8M17 2q5 7 0 14':'M14 6l5 6m0-6l-5 6');

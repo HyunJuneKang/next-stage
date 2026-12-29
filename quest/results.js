@@ -15,7 +15,7 @@ document.addEventListener('error',e=>{
  img.src=offlineScenes.get(scene);
  img.title='오프라인 장면 미리보기';
 },true);
-const money=v=>v.toLocaleString('ko-KR')+'원';
+const money=v=>v===0?'무료':v.toLocaleString('ko-KR')+'원';
 function costLink(g){
  const p=g.price;
  const rate=p?.base>p?.price?p.discount??Math.round(100*(1-p.price/p.base)):0;
@@ -29,7 +29,7 @@ function wholeParty(g,n){
 const rankingHead='<div class="gHead"><span>순위</span><span>게임</span><span>인원수</span><span title="한국 Steam 기본판 가격">가격</span></div>';
 function gameRow(data,run,g,i,activeId,proof=false){
   const ranks='<div class="rankCell"><b class="place">'+(i>=0?(i+1)+'위':'—')+'</b><a class="sourceRank" href="'+data.url+'" target="_blank" rel="noopener">GenRank <span>'+(g.officialRank?g.officialRank+'위':'AI '+g.votes+'곳')+'</span></a></div>';
-  const capacity='<a class="capacity" href="'+g.url+'" target="_blank" rel="noopener" title="지원 인원 확인"><span>'+g.count.replace('-','~')+'명</span>'+(g.note==='전용 서버 필요'?'<small>전용 서버</small>':'')+'</a>';
+  const capacity='<a class="capacity" href="'+g.url+'" target="_blank" rel="noopener" title="지원 인원 확인"><span>'+g.count.replace('-','~')+'명</span>'+(/서버|설정|커스텀|추천|기준/.test(g.note)&&g.note.length<=12?'<small>'+g.note+'</small>':'')+'</a>';
   const intro=storeThumb(g)+'<span class="gameTitle">'+g.name+'</span><span class="synopsis" id="'+(proof?'proof-':'desc-')+g.id+'">'+g.desc+'</span>';
   const game=i<0||proof?'<a class="unrankedCover" href="'+g.shop+'" target="_blank" rel="noopener">'+intro+'</a>':
    '<button class="pickGame" data-game="'+g.id+'" aria-pressed="'+(activeId===g.id)+'" aria-label="'+g.name+' 장면 보기" aria-describedby="desc-'+g.id+'">'+intro+'</button>';
