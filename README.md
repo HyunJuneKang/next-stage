@@ -1,0 +1,33 @@
+# NEXT STAGE · 친구랑 오늘 무슨 게임 할까?
+
+[게임 시작](https://hyunjunekang.github.io/next-stage/) · [PC 게임 도감](https://hyunjunekang.github.io/next-stage/category/pc/) · [두 주 비교](https://hyunjunekang.github.io/next-stage/question/gaming-pc-best-general-2/)
+
+오늘 모인 1~100명의 인원을 정하고 세 장면에서 행동을 고릅니다. 키보드 1·2·3도 사용할 수 있습니다. 결과에서 인원을 한 명씩 조절하거나 같은 번호로 다른 주를 모험해 보세요. 한 방에 들어갈 수 없는 단체에는 팀 분할안과 별도 파티 게임을 제시합니다.
+
+## 이번 주 모험을 만드는 방법
+
+출처 [GenRank.com · 친구랑 같이 하기 좋은 PC 게임 추천해 줘](https://www.genrank.com/ko-kr/q/gaming-pc-best-general-2) · [API 문서](https://www.genrank.com/data/api)
+
+* 매일 한국 시간 06시 37분 GitHub Actions가 GET /api/v2/runs?language=ko&weeks=10 으로 완료된 측정 주를 확인합니다. 새 기록만 GET /api/v2/questions/gaming-pc-best-general-2/results?language=ko&week=YYYY-MM-DD 로 가져옵니다. 각 주의 responses에서 status가 ok인 답변별 entities를 대조하고, 한 답변에서 동일 게임의 별칭은 한 번만 셉니다. 답변 전문과 키는 공개하지 않습니다.
+* quest/editions.json은 최근 5주를 저장합니다. 각 판은 해당 주까지 최근 4주 동안 한 번이라도 언급된 게임 중 quest/titles.json에서 인원과 특징을 검토한 16종과 교차하는 게임으로 구성합니다. 미확인 신작은 자동으로 추천하지 않습니다.
+* 그 주에 헬다이버즈 2와 딥 록 갤럭틱을 언급한 AI 수 합이 팰월드와 발헤임보다 크면 궤도 정거장, 아니면 바람의 군도에서 시작합니다. AI 하나가 여러 게임에 각각 기여할 수 있습니다.
+* 태그별로 이 주의 게임 언급 수를 더합니다. 선택지마다 합이 가장 높은 태그에 ★이 붙고 마지막 세 선택지의 순서도 이 합으로 정합니다. 동률은 원래 순서를 유지합니다. 직접 작성한 이야기와 53종 행동 연출을 사용합니다.
+* 인원을 먼저 확인합니다. 고른 태그가 게임과 일치할 때마다 단계별 1·2·3점과 일치한 ★마다 1점을 더합니다. 동점이면 해당 주 언급 수, 4주 누계, 게임 ID 순입니다. 취향이 겹치지 않으면 인원을 우선합니다. 이 계산은 자체 추천입니다.
+* Behinds는 2026-10-25~12-27 공개 질문의 과거 10주 기록을 따로 보존한 분석입니다. 공식 순위는 이 기록이 있는 주에만 표기합니다. 비교 실험은 두 최신 측정 주의 선택 번호 27가지에서 팀 분할이나 취향 불일치 대안 적용 전의 1위를 비교합니다.
+* 인원과 모드별 근거는 게임별 링크에 있습니다. 한국 Steam 기본판 가격은 appdetails에서 KRW 정보만 조회합니다. 가격 수집 실패 시 마지막 확인일과 가격을 유지합니다. 표지 이미지는 Steam에서 불러오고 실패하면 자체 픽셀 장면을 표시합니다. Among Us와 Lie Swatter는 별도 대안입니다.
+
+## 실행
+
+Node.js 22 이상과 한글 폰트가 필요합니다. 저장된 기록으로 게임을 만드는 명령은 node quest/build.mjs 입니다. site/quest.html을 브라우저로 열면 됩니다.
+
+전체 배포본과 검증은 다음 순서로 실행합니다.
+
+```sh
+npm ci --prefix quest --ignore-scripts
+node quest/build.mjs --release
+node quest/validate.mjs
+```
+
+실데이터 갱신은 GitHub Actions의 GENRANK_API_KEY 비밀값 또는 로컬 .env.local의 같은 이름으로 설정하고 node quest/sync.mjs 를 실행합니다. Steam 갱신은 node quest/prices.mjs 입니다. 배포는 dist 폴더만 사용합니다. API 인증 실패, 빈 데이터, 중복 응답, 측정 주 누락이나 검증 실패 시 새 배포를 중단하고 직전 공개판을 유지합니다. 측정일이 10일 이상 지나면 게임에 안내가 표시됩니다.
+
+게임과 도감, 질문, 각 게임의 HTML은 빌드 시 생성합니다. 고유 canonical, 설명, 공유용 PNG, 사이트맵을 포함합니다. 원화 가격과 지원 인원은 상점 및 플레이 방식에 따라 달라질 수 있습니다.

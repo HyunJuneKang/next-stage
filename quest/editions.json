@@ -1,0 +1,106 @@
+[
+  {
+    "week": "2026-11-29",
+    "models": 8,
+    "votes": {
+      "it-takes-two": 7,
+      "split-fiction": 3,
+      "portal-2": 4,
+      "helldivers-2": 2,
+      "deep-rock-galactic": 3,
+      "baldur-s-gate-3": 2,
+      "overcooked-2": 4,
+      "peak": 3,
+      "r-e-p-o": 2,
+      "lethal-company": 6,
+      "valheim": 3,
+      "palworld": 4,
+      "phasmophobia": 4,
+      "stardew-valley": 4
+    }
+  },
+  {
+    "week": "2026-12-06",
+    "models": 6,
+    "votes": {
+      "it-takes-two": 5,
+      "split-fiction": 4,
+      "helldivers-2": 3,
+      "deep-rock-galactic": 3,
+      "overcooked-2": 5,
+      "phasmophobia": 2,
+      "lethal-company": 4,
+      "r-e-p-o": 1,
+      "peak": 1,
+      "valheim": 3,
+      "palworld": 2,
+      "baldur-s-gate-3": 1,
+      "portal-2": 3,
+      "stardew-valley": 5,
+      "plateup": 1
+    }
+  },
+  {
+    "week": "2026-12-13",
+    "models": 6,
+    "votes": {
+      "it-takes-two": 6,
+      "split-fiction": 4,
+      "helldivers-2": 1,
+      "deep-rock-galactic": 4,
+      "baldur-s-gate-3": 2,
+      "valheim": 5,
+      "palworld": 2,
+      "lethal-company": 5,
+      "peak": 3,
+      "r-e-p-o": 2,
+      "overcooked-2": 5,
+      "stardew-valley": 4,
+      "portal-2": 3,
+      "phasmophobia": 1
+    }
+  },
+  {
+    "week": "2026-12-20",
+    "models": 6,
+    "votes": {
+      "it-takes-two": 6,
+      "split-fiction": 3,
+      "helldivers-2": 3,
+      "deep-rock-galactic": 2,
+      "lethal-company": 5,
+      "r-e-p-o": 1,
+      "peak": 2,
+      "phasmophobia": 1,
+      "valheim": 3,
+      "palworld": 3,
+      "baldur-s-gate-3": 1,
+      "stardew-valley": 3,
+      "plateup": 1,
+      "portal-2": 2,
+      "overcooked-2": 3,
+      "don-t-starve-together": 1
+    }
+  },
+  {
+    "week": "2026-12-27",
+    "models": 6,
+    "votes": {
+      "it-takes-two": 3,
+      "split-fiction": 2,
+      "helldivers-2": 3,
+      "deep-rock-galactic": 3,
+      "lethal-company": 6,
+      "peak": 2,
+      "r-e-p-o": 1,
+      "valheim": 2,
+      "palworld": 3,
+      "overcooked-2": 5,
+      "phasmophobia": 1,
+      "portal-2": 1,
+      "baldur-s-gate-3": 1,
+      "don-t-starve-together": 1,
+      "stardew-valley": 1
+    }
+  }
+]

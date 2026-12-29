@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXT STAGE · 오늘 뭐 할까?</title>
+<meta name="theme-color" content="#10101c"><meta name="description" content="세 번의 선택으로 오늘 함께할 PC 게임을 찾아요. 12월 20일과 27일 GenRank 기록에 따라 시작 세계와 추천이 달라지는 픽셀 어드벤처.">
+<style>/*THEME*/</style></head>
+<body><canvas id="horizon" aria-hidden="true"></canvas><main>
+<header>
+ <button id="logo" aria-label="처음으로 돌아가기"><svg width="33" height="30" viewBox="0 0 23 20" shape-rendering="crispEdges"><path fill="currentColor" d="M1 2h4v3h3v3h3v4H8v3H5v3H1v-5h3v-3H1zM11 2h4v3h3v3h3v4h-3v3h-3v3h-4v-5h3V7h-3z"/></svg>NEXT<span>STAGE</span></button>
+ <div class="weeks" role="group" aria-label="측정 주 전환"><button data-week="8">지난주 <b>12.20</b></button><button data-week="9">이번 주 <b>12.27</b></button></div>
+ <div class="tools"><button id="crew" title="함께할 인원 설정"><svg viewBox="0 0 20 18"><path d="M3 1h6v6H3zM1 9h10v2h1v5H0v-5h1zM12 3h5v5h-5zm1 7h5v2h2v4h-6v-5z"/></svg><span id="n"></span> ▾</button>
+ <button id="sound" aria-label="효과음 켜기" aria-pressed="false" title="효과음"><svg viewBox="0 0 20 18"><path d="M1 6h4l6-5v16l-6-5H1z"/><path id="wave" d="M14 6l5 6m0-6l-5 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+ <button id="help" aria-label="규칙과 출처" title="규칙과 출처">?</button></div>
+</header>
+<div id="game" tabindex="-1" aria-labelledby="hero">
+ <div class="vista" id="vista">
+  <canvas id="land" aria-hidden="true"></canvas><div class="shade"></div>
+  <div class="hero" id="hero"></div><div id="squad" aria-hidden="true"></div>
+  <div id="wisecrack" aria-live="polite" hidden></div>
+  <button type="button" id="jump" hidden>단체 점프 ↑</button>
+  <div id="loc" aria-hidden="true"></div>
+  <div id="stageDots"></div>
+ </div>
+ <div class="deck">
+  <div id="trim" aria-hidden="true"></div>
+  <div id="story" aria-live="polite"></div>
+  <div id="choices"></div>
+  <div id="controls"><button id="back">↶ 뒤로가기</button><button id="restart">처음부터 ↻</button></div>
+ </div>
+ <div id="flash" aria-hidden="true"></div>
+</div>
+<div id="current"></div>
+<section id="outcome" hidden aria-label="전체 추천 순위"></section>
+<footer><button type="button" id="signal" aria-label="두 세계의 AI 언급 수 비교"></button><span>출처 <a target="_blank" rel="noopener" href="https://www.genrank.com/ko-kr/q/gaming-pc-best-general-2">GenRank.com ↗</a> · <span id="date"></span> 측정 주</span></footer>
+<div id="health" role="status" hidden></div>
+<!--DIRECTORY-->
+<div id="toast" role="status"></div>
+<dialog aria-labelledby="heading"><div class="head"><h2 id="heading"></h2><button id="close" aria-label="닫기">×</button></div><div id="panel"></div></dialog>
+<noscript>게임을 시작하려면 자바스크립트를 켜 주세요.</noscript>
+</main><!--PARTY--><script>
+setTimeout(()=>{
+ const h=document.getElementById('health');
+ if(!document.body.dataset.ready){
+  h.hidden=false;h.innerHTML='시작이 지연되고 있어요. <button type="button">다시 열기</button>';
+  h.querySelector('button').onclick=()=>location.reload();
+ }else if(Date.now()-Date.parse(data.dates[9])>10*86400000){
+  h.hidden=false;h.textContent='새 측정 자료를 기다리고 있어요. 마지막으로 확인된 '+data.dates[9]+' 기록으로 플레이할 수 있어요.';
+ }
+},4000);
+</script><script>
+'use strict';
+const data=/*RECORDS*/;
+/*chapters*/
+/*panorama*/
+/*results*/
+/*crowd*/
+/*effects*/
+/*actions*/
+/*adventure*/
+</script></body></html>

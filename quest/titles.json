@@ -1,0 +1,274 @@
+{
+  "src": {
+    "F": [
+      "친구와 PC",
+      "https://www.genrank.com/ko-kr/q/gaming-pc-best-general-2",
+      "2026-12-27"
+    ],
+    "L": [
+      "저사양 PC",
+      "https://www.genrank.com/ko-kr/q/gaming-pc-best-general-5",
+      "2026-12-27"
+    ],
+    "P": [
+      "PC 종합",
+      "https://www.genrank.com/ko-kr/c/content-gaming-pc",
+      "2026-12-27"
+    ]
+  },
+  "rows": [
+    {
+      "name": "It Takes Two",
+      "aliases": [
+        "잇 테이크 투"
+      ],
+      "genre": "협동·퍼즐",
+      "platform": "PC",
+      "count": "2",
+      "mode": "초대",
+      "note": "2인 전용. 친구 패스 가능",
+      "evidence": [
+        "https://store.steampowered.com/app/1426210/"
+      ],
+      "groups": "FPQ"
+    },
+    {
+      "name": "Portal 2",
+      "aliases": [
+        "포털 2",
+        "포탈 2"
+      ],
+      "genre": "협동·퍼즐",
+      "platform": "PC",
+      "count": "2",
+      "mode": "초대",
+      "note": "협동 캠페인",
+      "evidence": [
+        "https://store.steampowered.com/app/620/"
+      ],
+      "groups": "FLP"
+    },
+    {
+      "name": "Deep Rock Galactic",
+      "aliases": [
+        "딥 록 갤럭틱",
+        "Deep Rock Galactic (게임)"
+      ],
+      "genre": "슈팅",
+      "platform": "PC",
+      "count": "2-4",
+      "mode": "초대",
+      "note": "협동 임무",
+      "evidence": [
+        "https://store.steampowered.com/app/548430/"
+      ],
+      "groups": "FP"
+    },
+    {
+      "name": "Overcooked! 2",
+      "aliases": [
+        "오버쿡드 2"
+      ],
+      "genre": "파티·요리",
+      "platform": "PC",
+      "count": "2-4",
+      "mode": "초대",
+      "note": "온라인 협동",
+      "evidence": [
+        "https://store.steampowered.com/app/728880/"
+      ],
+      "groups": "FP"
+    },
+    {
+      "name": "Lethal Company",
+      "aliases": [
+        "리썰 컴퍼니",
+        "리설 컴퍼니",
+        "리쎌 컴퍼니"
+      ],
+      "genre": "공포",
+      "platform": "PC",
+      "count": "2-4",
+      "mode": "초대",
+      "note": "기본판. 모드 제외",
+      "evidence": [
+        "https://store.steampowered.com/app/1966720/"
+      ],
+      "groups": "FP"
+    },
+    {
+      "name": "Baldur's Gate 3",
+      "aliases": [
+        "발더스 게이트 3"
+      ],
+      "genre": "RPG·헌팅",
+      "platform": "PC",
+      "count": "2-4",
+      "mode": "초대",
+      "note": "온라인 파티",
+      "evidence": [
+        "https://store.steampowered.com/app/1086940/"
+      ],
+      "groups": "FP"
+    },
+    {
+      "name": "Stardew Valley",
+      "aliases": [
+        "스타듀 밸리"
+      ],
+      "genre": "생활·농장",
+      "platform": "PC",
+      "count": "2-8",
+      "mode": "초대",
+      "note": "PC 농장. 참가자 수에 맞춰 오두막 준비",
+      "evidence": [
+        "https://store.steampowered.com/app/413150/"
+      ],
+      "groups": "FLPI"
+    },
+    {
+      "name": "Valheim",
+      "aliases": [
+        "발레이름",
+        "발헤임",
+        "발하임"
+      ],
+      "genre": "생존·제작",
+      "platform": "PC",
+      "count": "2-10",
+      "mode": "초대",
+      "note": "호스트 월드",
+      "evidence": [
+        "https://store.steampowered.com/app/892970/"
+      ],
+      "groups": "FP"
+    },
+    {
+      "name": "PEAK",
+      "aliases": [
+        "PEAK (협동 등반 게임)",
+        "PEAK (게임)"
+      ],
+      "genre": "협동·퍼즐",
+      "platform": "PC",
+      "count": "2-4",
+      "mode": "초대",
+      "note": "등반. 본인과 친구 3명",
+      "evidence": [
+        "https://store.steampowered.com/app/3527290/"
+      ],
+      "groups": "F"
+    },
+    {
+      "name": "Split Fiction",
+      "aliases": [
+        "스플릿 픽션"
+      ],
+      "genre": "협동·퍼즐",
+      "platform": "PC",
+      "count": "2",
+      "mode": "초대",
+      "note": "2인 전용. 친구 패스 확인",
+      "evidence": [
+        "https://help.ea.com/en/articles/split-fiction/split-fiction/how-to-play/",
+        "https://store.steampowered.com/app/2001120/"
+      ],
+      "groups": "FP"
+    },
+    {
+      "name": "Helldivers 2",
+      "aliases": [
+        "헬다이버즈 2",
+        "헬다이버스 2"
+      ],
+      "genre": "슈팅",
+      "platform": "PC",
+      "count": "2-4",
+      "mode": "초대",
+      "note": "4인 분대",
+      "evidence": [
+        "https://store.steampowered.com/app/553850/"
+      ],
+      "groups": "FP"
+    },
+    {
+      "name": "R.E.P.O.",
+      "aliases": [
+        "레포"
+      ],
+      "genre": "공포",
+      "platform": "PC",
+      "count": "2-6",
+      "mode": "초대",
+      "note": "수집 협동",
+      "evidence": [
+        "https://store.steampowered.com/app/3241660/"
+      ],
+      "groups": "F"
+    },
+    {
+      "name": "Phasmophobia",
+      "aliases": [
+        "파스모포비아"
+      ],
+      "genre": "공포",
+      "platform": "PC",
+      "count": "2-4",
+      "mode": "초대",
+      "note": "심리 공포",
+      "evidence": [
+        "https://store.steampowered.com/app/739630/"
+      ],
+      "groups": "F"
+    },
+    {
+      "name": "Palworld",
+      "aliases": [
+        "팔월드",
+        "팰월드"
+      ],
+      "genre": "생존·제작",
+      "platform": "PC",
+      "count": "2-4",
+      "mode": "초대",
+      "note": "일반 협동 기준. 별도 전용 서버는 32명",
+      "evidence": [
+        "https://store.steampowered.com/app/1623730/"
+      ],
+      "groups": "FPI"
+    },
+    {
+      "name": "PlateUp!",
+      "aliases": [
+        "플레이트업"
+      ],
+      "genre": "파티·요리",
+      "platform": "PC",
+      "count": "2-4",
+      "mode": "초대",
+      "note": "식당 운영. 질문의 순위 추이에서 확인",
+      "evidence": [
+        "https://store.steampowered.com/app/1599600/"
+      ],
+      "groups": "F"
+    },
+    {
+      "name": "Don't Starve Together",
+      "aliases": [
+        "돈 스타브 투게더",
+        "굶지마 투게더"
+      ],
+      "genre": "생존·제작",
+      "platform": "PC",
+      "count": "2-6",
+      "mode": "초대",
+      "note": "일반 6인 월드. 서버 확장 제외",
+      "evidence": [
+        "https://store.steampowered.com/app/322330/",
+        "https://store.steampowered.com/app/322330/Dont_Starve_Together/?curator_clanid=45669016&l=indonesian",
+        "https://store.playstation.com/en-us/product/UP2107-PPSA02069_00-0850008096217651/"
+      ],
+      "groups": "F"
+    }
+  ]
+}
