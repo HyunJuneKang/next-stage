@@ -55,7 +55,7 @@ for(const g of games){
  for(const ed of windows)g.r.push(ed.order.indexOf(g.id)+1||null);
 }
 for(const ed of windows)for(const n of [1,2,3,4])if(!games.some(g=>ed.order.includes(g.id)&&g.players.includes(n)))throw Error('Missing party coverage '+n);
-const records={games,archive,editions,url:catalog.src.F[1],dates:archive.slice(0,8).concat(windows.map(e=>e.week)),
+const records={games,archive,editions,syncFailed:process.env.SYNC_OUTCOME==='failure',url:catalog.src.F[1],dates:archive.slice(0,8).concat(windows.map(e=>e.week)),
  large:{name:'Lie Swatter',price:prices[331670],cover:storeLinks[331670],scene:'town',shop:'https://store.steampowered.com/app/331670/?cc=kr&l=koreana',url:'https://store.steampowered.com/app/331670/The_Jackbox_Party_Pack/'},
  extra:{name:'Among Us',price:prices[945360],cover:storeLinks[945360],scene:'orbit',shop:'https://store.steampowered.com/app/945360/?cc=kr&l=koreana',url:'https://www.innersloth.com/press-kit-among-us/',source:catalog.src.L[1]}};
 const templates=Array.from({length:8},(_,i)=>'<template id="character'+i+'">'+avatar(i)+'</template>').join('');

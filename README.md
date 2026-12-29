@@ -28,6 +28,6 @@ node quest/build.mjs --release
 node quest/validate.mjs
 ```
 
-실데이터 갱신은 GitHub Actions의 GENRANK_API_KEY 비밀값 또는 로컬 .env.local의 같은 이름으로 설정하고 node quest/sync.mjs 를 실행합니다. Steam 갱신은 node quest/prices.mjs 입니다. 배포는 dist 폴더만 사용합니다. API 인증 실패, 빈 데이터, 중복 응답, 측정 주 누락이나 검증 실패 시 새 배포를 중단하고 직전 공개판을 유지합니다. 측정일이 10일 이상 지나면 게임에 안내가 표시됩니다.
+실데이터 갱신은 GitHub Actions의 GENRANK_API_KEY 비밀값 또는 로컬 .env.local의 같은 이름으로 설정하고 node quest/sync.mjs 를 실행합니다. Steam 갱신은 node quest/prices.mjs 입니다. 배포는 dist 폴더만 사용합니다. API 인증 실패, 빈 데이터, 중복 응답, 측정 주 누락 시 마지막 기록으로 다시 빌드하고 실패 안내를 표시합니다. 검증에 실패하면 새 배포를 중단하고 직전 공개판을 유지합니다. 측정일이 10일 이상 지나도 게임에 안내가 표시됩니다.
 
 게임과 도감, 질문, 각 게임의 HTML은 빌드 시 생성합니다. 고유 canonical, 설명, 공유용 PNG, 사이트맵을 포함합니다. 원화 가격과 지원 인원은 상점 및 플레이 방식에 따라 달라질 수 있습니다.

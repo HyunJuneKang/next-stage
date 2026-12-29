@@ -28,14 +28,21 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y fonts-noto-cjk
       - name: Verify latest completed Korean edition
+        id: sync
+        continue-on-error: true
         env:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
         run: node quest/sync.mjs
       - name: Update Korean store prices with last valid fallback
-        if: github.event_name != 'push'
         run: node quest/prices.mjs || echo "::warning::Some Steam prices could not be refreshed. Check the date of each price."
       - name: Build and validate
+        env:
+          SYNC_OUTCOME: ${{ steps.sync.outcome }}
         run: |
+          if [ "$SYNC_OUTCOME" != success ]; then
+            echo "::warning::GenRank unavailable. Showing the verified saved edition."
+            git restore --source=HEAD -- quest/editions.json
+          fi
           node quest/build.mjs --release
           node quest/validate.mjs
       - name: Save only verified aggregates and prices

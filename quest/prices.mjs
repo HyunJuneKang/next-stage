@@ -10,6 +10,7 @@ for(const id of ids){
   if(!r.ok)throw Error('HTTP '+r.status);
   const p=(await r.json())[id]?.data?.price_overview;
   if(!p||p.currency!=='KRW'||![p.initial,p.final].every(v=>Number.isInteger(v)&&v>0&&v%100===0)||p.final>p.initial)throw Error('Missing KRW');
+  if(!Number.isInteger(p.discount_percent)||p.discount_percent<0||p.discount_percent>100)throw Error('Invalid discount');
   const entry={base:p.initial/100,price:p.final/100,discount:p.discount_percent,date:new Date(Date.now()+32400000).toISOString().slice(0,10)};
   values[id]=entry;
   console.log(id,entry);

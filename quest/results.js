@@ -55,7 +55,7 @@ function buildReport(data,n,week,path,server,run,activeId,previous){
  const ledger='<div class="lineup"><h2>'+heading+'</h2><p>'+(run.bySize?'취향 일치가 없어 인원 기준으로 추천해요.':'취향 일치 '+ranked.length+'개 / 인원 충족 '+all.length+'개')+' · '+mode+'</p>'+
   (ranked.length?rankingHead+ranked.map(line).join(''):'<div class="empty">'+(all.length?'일치하는 취향이 없어요.':'후보 중 이 인원을 지원하는 게임이 없어요.')+'</div>')+
   (none.length?'<details '+(!ranked.length?'open':'')+'><summary>순위 밖 · 취향이 겹치지 않는 '+none.length+'개</summary>'+none.map(g=>line(g,-1)).join('')+'</details>':'')+
-  '<p class="fine">한국 Steam 기본판 1개 · '+priceDate+' 기준<br>할인 변동 가능 · 서버 요금과 친구 패스 별도</p></div>';
+  '<p class="fine">측정 주 '+data.dates[week]+' · 출처 <a href="'+data.url+'" target="_blank" rel="noopener">GenRank.com ↗</a><br>한국 Steam 기본판 1개 · '+priceDate+' 기준<br>할인 변동 가능 · 서버 요금과 친구 패스 별도</p></div>';
  return notice+(run.split?wholeParty(data.large,n):'')+ledger+rescue(data,n,server,week)+behinds(data,n,week,server,other,path);
 }
 function behinds(data,n,week,server,other,path){

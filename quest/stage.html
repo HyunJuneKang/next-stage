@@ -42,8 +42,10 @@ setTimeout(()=>{
  if(!document.body.dataset.ready){
   h.hidden=false;h.innerHTML='시작이 지연되고 있어요. <button type="button">다시 열기</button>';
   h.querySelector('button').onclick=()=>location.reload();
- }else if(Date.now()-Date.parse(data.dates[9])>10*86400000){
-  h.hidden=false;h.textContent='새 측정 자료를 기다리고 있어요. 마지막으로 확인된 '+data.dates[9]+' 기록으로 플레이할 수 있어요.';
+ }else if(data.syncFailed||Date.now()-Date.parse(data.dates[9])>10*86400000){
+  h.hidden=false;h.textContent=(data.syncFailed?'GenRank API 갱신에 실패했어요. ':'새 측정 자료를 기다리고 있어요. ')+data.dates[9]+'까지의 기록으로 플레이할 수 있어요. ';
+  const dismiss=document.createElement('button');dismiss.textContent='닫기';dismiss.onclick=()=>h.hidden=true;h.append(dismiss);
+  for(const b of document.querySelectorAll('[data-week]'))b.firstChild.textContent=b.dataset.week==='8'?'이전 기록 ':'최근 기록 ';
  }
 },4000);
 </script><script>

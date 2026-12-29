@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
-import {partyReport} from './chapters.js';
+import {partyReport,recommend} from './chapters.js';
 const {createCanvas,GlobalFonts}=createRequire(import.meta.url)('@napi-rs/canvas');
 const base='https://hyunjunekang.github.io/next-stage/';
 const root='dist/',question='question/gaming-pc-best-general-2/',category='category/pc/';
@@ -24,6 +24,9 @@ export function publish(html,d){
  const urls=[],week=d.dates[9],now=d.editions[9],prev=d.editions[8];
  const initial=partyReport(d,9,4,[]),games=now.order.map(id=>d.games.find(g=>g.id===id));
  const first=initial.chapter,link=g=>'game/'+g.id+'/';
+ const outcomes=(w,n)=>Array.from({length:27},(_,i)=>recommend(d,w,n,i.toString(3).padStart(3,'0').split('').map(Number)).top?.id);
+ const current=outcomes(9,4),changes=(w,n)=>outcomes(w,n).filter((id,i)=>current[i]!==id).length;
+ const finding='<h2>친구가 한 명 더 오면?</h2><p>이번 주 4명에서 5명으로 바꾸면 27개 경로 중 <b>'+changes(9,5)+'개</b>에서 1위가 달라져요. 4명 그대로 지난주와 비교하면 <b>'+changes(8,4)+'개</b>가 바뀌어요.</p><small>세 장면에서 같은 번호를 눌렀을 때 기본 모드로 한 방에 모일 수 있는 취향 일치 게임을 비교했어요. 일치하는 게임이 생기거나 사라지는 경우도 포함해요.</small>';
  const votes=g=>now.votes[g.id]||0;
  const list=games=>'<ul>'+games.map(g=>'<li><a href="'+base+link(g)+'"><b>'+g.name+'</b><span>'+g.count+'명 · AI '+votes(g)+'곳 ›</span></a></li>').join('')+'</ul>';
  const nav='<nav><a href="'+base+'">▶ NEXT STAGE</a><a href="'+base+category+'">PC 게임 도감</a><a href="'+base+question+'">이번 주 AI 추천</a></nav>';
@@ -35,7 +38,7 @@ export function publish(html,d){
   const name=esc(title+' | NEXT STAGE'),description=esc(desc);
   const meta='<title>'+name+'</title><meta name="description" content="'+description+'"><link rel="canonical" href="'+url+'"><meta property="og:url" content="'+url+'"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:title" content="'+name+'"><meta property="og:description" content="'+description+'"><meta property="og:image" content="'+base+img+'"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':path?'WebPage':'WebApplication',url,name:title,description:desc,inLanguage:'ko',image:base+img})+'</script>';
   write(img,card(art,title,subtitle));
-  if(path)write(path+'index.html','<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<style>'+style+'</style></head><body><main>'+nav+'<article><h1>'+title+'</h1><p>'+desc+'</p>'+body+'</article>'+source+'</main></body></html>');
+  if(path)write(path+'index.html','<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<style>'+style+'</style></head><body><main>'+nav+'<article><h1>'+title+'</h1><p>'+desc+'</p>'+source+(d.syncFailed?'<p>GenRank API 갱신에 실패해 마지막 확인 자료를 표시하고 있어요.</p>':'')+(path===question?finding:'')+body+'</article>'+nav+'</main></body></html>');
   else write('index.html',html.replace(/<title>.*?<\/title>/,'').replace(/<meta name="description"[^>]+>/,()=>meta)
    .replace('<!--DIRECTORY-->','<div class="directory">'+nav+'</div>').replace('<span id="date"></span>','<span id="date">'+week+'</span>')
    .replace('id="n"></span>','id="n">4명</span>')

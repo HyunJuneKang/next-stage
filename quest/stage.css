@@ -3,7 +3,7 @@
 #signal{font-size:13px;text-align:left;color:var(--accent)}
 #health:not([hidden]){position:fixed;z-index:100;top:8px;left:4%;right:4%;background:#191a2a;color:#fff;padding:12px;text-align:center;border:1px solid var(--accent)}
 #health button{color:var(--accent)}
-@media(max-width:600px){main footer{flex-wrap:wrap;justify-content:center}#signal{font-size:12px}.directory nav{font-size:12px;gap:10px}}
+@media(max-width:600px){main footer{flex-direction:column;justify-content:center;gap:0}#signal{font-size:12px}.directory nav{font-size:12px;gap:10px}}
 :root{color-scheme:dark;--bg:#0d0e19;--text:#f7f2e8;--muted:#b1afc8;--dim:#8888a6;--rule:#38394e;--accent:#ffc372;--deck:#191a2a;--pix:ui-monospace,Consolas,"Courier New",monospace}
 body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 60% 5%,color-mix(in srgb,var(--accent) 9%,var(--bg)),transparent 68%),var(--bg);font:16px/1.52 system-ui,"Malgun Gothic",sans-serif;letter-spacing:-.035em;color:var(--text);word-break:keep-all;overflow-wrap:anywhere}
 body:before{content:'';position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(#9693bb14 1px,transparent 1px);background-size:8px 8px;z-index:-1}
