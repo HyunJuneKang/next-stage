@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEXT STAGE · 오늘 뭐 할까?</title>
+<title>다섯 번째 친구 · NEXT STAGE</title>
 <meta name="theme-color" content="#10101c"><meta name="description" content="세 번의 선택으로 오늘 함께할 PC 게임을 찾아요. 12월 20일과 27일 GenRank 기록에 따라 시작 세계와 추천이 달라지는 픽셀 어드벤처.">
 <style>/*THEME*/</style></head>
 <body><canvas id="horizon" aria-hidden="true"></canvas><main>
@@ -15,6 +15,7 @@
  <button type="button" id="shift"></button>
  <button type="button" id="weekly"></button>
 </div>
+<div id="scoutSource"></div>
 <div id="game" tabindex="-1" aria-labelledby="hero">
  <div class="vista" id="vista">
   <canvas id="land" aria-hidden="true"></canvas><div class="shade"></div>
@@ -22,11 +23,14 @@
   <div id="wisecrack" aria-live="polite" hidden></div>
   <button type="button" id="jump" hidden>단체 점프 ↑</button>
   <div id="loc" aria-hidden="true"></div>
+  <div id="pastFive" hidden></div>
   <div id="stageDots"></div>
  </div>
  <div class="deck">
   <div id="trim" aria-hidden="true"></div>
   <div id="story" aria-live="polite"></div>
+  <div id="mission" hidden></div>
+  <div id="expedition" hidden></div>
   <div id="choices"></div>
   <div id="controls"><button id="back">↶ 뒤로가기</button><button id="restart">처음부터 ↻</button></div>
  </div>
@@ -41,25 +45,17 @@
 <dialog aria-labelledby="heading"><div class="head"><h2 id="heading"></h2><button id="close" aria-label="닫기">×</button></div><div id="panel"></div></dialog>
 <noscript>게임을 시작하려면 자바스크립트를 켜 주세요.</noscript>
 </main><!--PARTY--><script>
-setTimeout(()=>{
- const h=document.getElementById('health');
- if(!document.body.dataset.ready){
-  h.hidden=false;h.innerHTML='시작이 지연되고 있어요. <button type="button">다시 열기</button>';
-  h.querySelector('button').onclick=()=>location.reload();
- }else if(data.syncFailed||Date.now()-Date.parse(data.dates[9])>10*86400000){
-  h.hidden=false;h.textContent=(data.syncFailed?'GenRank API 갱신에 실패했어요. ':'새 측정 자료를 기다리고 있어요. ')+data.dates[9]+'까지의 기록으로 플레이할 수 있어요. ';
-  const dismiss=document.createElement('button');dismiss.textContent='닫기';dismiss.onclick=()=>h.hidden=true;h.append(dismiss);
-  for(const b of document.querySelectorAll('[data-week]'))b.firstChild.textContent=b.dataset.week==='8'?'이전 기록 ':'최근 기록 ';
- }
-},4000);
+/*status*/
 </script><script>
 'use strict';
 const data=/*RECORDS*/;
 /*chapters*/
+/*fifth*/
 /*panorama*/
 /*results*/
 /*crowd*/
 /*effects*/
 /*actions*/
 /*adventure*/
+
 </script></body></html>

@@ -1,8 +1,32 @@
-# NEXT STAGE · 친구랑 오늘 무슨 게임 할까?
+# 다섯 번째 친구 · NEXT STAGE
 
-[54초 시연 영상 보기](https://hyunjunekang.github.io/next-stage/demo.mp4) · 2026년 12월 27일 측정판 · 한국어 자막과 게임 효과음
+[모험 시작](https://hyunjunekang.github.io/next-stage/) · [59초 플레이 영상](https://hyunjunekang.github.io/next-stage/demo.mp4) · [10주 기록과 근거](https://hyunjunekang.github.io/next-stage/#fieldbook) · [PC 게임 도감](https://hyunjunekang.github.io/next-stage/category/pc/) · [이번 주 AI 답변 집계](https://hyunjunekang.github.io/next-stage/question/gaming-pc-best-general-2/)
 
-[게임 시작](https://hyunjunekang.github.io/next-stage/) · [PC 게임 도감](https://hyunjunekang.github.io/next-stage/category/pc/) · [두 주 비교](https://hyunjunekang.github.io/next-stage/question/gaming-pc-best-general-2/)
+> “나도 껴도 돼?” 네 명이 게임을 정한 순간 다섯 번째 친구가 접속했다.
+
+2026년 10월 25일~12월 27일의 [GenRank.com 한국 PC 게임 질문](https://www.genrank.com/ko-kr/q/gaming-pc-best-general-2)에서 매주 상위 다섯 게임을 가져왔습니다. 현재 PC 기본 인원을 적용하면 50자리 중 4명이 들어갈 수 있는 자리는 **35개**, 5명이 들어갈 수 있는 자리는 **10개**입니다. 5인용 열 자리는 매주 같은 Stardew Valley였습니다. 순위가 매주 바뀌어도 다섯 명에게 보이는 선택지는 같았습니다.
+
+## 직접 확인하기
+
+1. 첫 장면 오른쪽 아래 다섯 칸을 누르면 해당 기록의 1~5위와 인원별 탈락 이유가 열립니다. + 한 명 더를 누르면 다섯 번째 캐릭터가 합류하고 농장에 도착합니다.
+2. 12월 27일 AI 답변에서 검토한 게임 27종 중 5인용은 9종입니다. 농장을 제외한 여덟 게임은 각각 어떤 길로 발견할 수 있을까요? 숨은 게임 도감에서 단서를 눌러 표시된 세 가지 행동을 따라가세요. 전체 후보는 최근 4주, 도감은 그 주에 직접 언급된 게임으로 구분합니다.
+3. 도감은 27개 경로를 탐색해 그 게임의 추천 순위가 가장 높은 길을 고릅니다. 동률이면 취향 점수로 고릅니다. 1위가 아닌 게임은 실제 순위 그대로 열립니다. 발견 기록은 주마다 이 브라우저에 남습니다.
+4. 12월 27일 판에서 5명으로 세 번 모두 1번을 누르면 Party Animals가 나옵니다. 친구에게 제안을 누르면 게임명, 한국 가격, Steam 주소와 같은 선택을 여는 링크가 만들어집니다. 순위와 가격 보기에서 한 명을 빼면 Helldivers 2가 1위가 됩니다. 명단과 가격은 매주 바뀔 수 있습니다.
+
+## 휴대폰에서 플레이하기
+
+아래는 390×844 크기의 Chrome에서 직접 실행한 화면입니다. [화면 크기별 테스트와 오류 재현](docs/verification.md)
+
+| 한 명 더 | 숨은 게임 도감 | 친구에게 제안 |
+| --- | --- | --- |
+| ![4명 출발](docs/390-start.png) | ![5명 합류](docs/390-five.png) | ![도감 등록과 Steam](docs/390-end.png) |
+
+## 자료와 화면을 확인하는 곳
+
+- [10주 순위와 후보 계산](quest/fifth.js) · [실제 선택 경로와 도감](quest/mission.js) · [태그와 주간 게임판](quest/chapters.js)
+- [첫 HTML에 들어가는 주별 순위, 인원 출처와 게임 목록](quest/fieldbook.mjs) · [페이지별 제목, 설명과 공유 그림 생성](quest/publish.mjs) · [사이트맵](https://hyunjunekang.github.io/next-stage/sitemap.xml) · [게임별 페이지 예시](https://hyunjunekang.github.io/next-stage/game/valheim/)
+- [작은 화면 배치](quest/fifth.css) · [갱신 실패와 지연 안내](quest/status.js) · [API 집계](quest/sync.mjs) · [매일 검증과 배포](.github/workflows/next-stage.yml)
+- 10주 공식 순위는 과거 공개 자료를 별도로 보존한 고정 표본입니다. 매주 바뀌는 도감은 API의 답변별 언급 기록에서 계산합니다. 40종 검토 목록에 없는 이름은 제외합니다. 누락된 공식 순위를 자체 계산 순위로 대체하지 않습니다.
 
 오늘 모인 1~100명의 인원을 정하고 세 장면에서 행동을 고릅니다. 키보드 1·2·3도 사용할 수 있습니다. 결과에서 인원을 한 명씩 조절하거나 같은 번호로 다른 주를 모험해 보세요. 한 방에 들어갈 수 없는 단체에는 팀 분할안과 별도 파티 게임을 제시합니다.
 

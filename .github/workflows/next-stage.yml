@@ -37,6 +37,7 @@ jobs:
         run: node quest/prices.mjs || echo "::warning::Some Steam prices could not be refreshed. Check the date of each price."
       - name: Build and validate
         env:
+          SYNC_ISSUE: ${{ steps.sync.outputs.issue }}
           SYNC_OUTCOME: ${{ steps.sync.outcome }}
         run: |
           if [ "$SYNC_OUTCOME" != success ]; then

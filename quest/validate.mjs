@@ -44,3 +44,21 @@ for(const url of urls){
 }
 assert(sets.every(s=>s.size===urls.length));
 console.log(urls.length,'unique titles, descriptions, OG images and canonicals verified');
+
+import {fifthMap,fifthStudy} from './fifth.js';
+const archive=fifthStudy(d);
+assert.equal(archive.rows.length,10);
+assert.equal(archive.four,35);assert.equal(archive.five,10);assert(archive.onlyFarm);
+for(const w of [8,9]){
+ const {routes,pool}=fifthMap(d,w);
+ for(const {p,index,g} of routes.values()){
+  const result=partyReport(d,w,5,[...p].map(Number));
+  assert.equal(result.ranked[index].id,g.id);
+  assert(g.players.includes(5)&&g.votes>0&&!archive.unique.includes(g.id));
+ }
+ console.log(d.dates[w],'5p mentions',pool.length,'discoveries',routes.size);
+}
+const visible=main.split('<body>')[1].split('</main>')[0].replace(/<[^>]*>/g,' ').replace(/\s+/g,' ');
+assert(visible.includes('다섯 번째 친구')&&visible.includes('스타듀밸리')&&visible.length>1000);
+assert(!main.includes('noindex')&&read('dist/robots.txt').includes('Allow: /'));
+console.log('Main HTML before scripts:',visible.length,'characters');

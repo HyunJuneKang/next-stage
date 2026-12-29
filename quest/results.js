@@ -52,7 +52,7 @@ function buildReport(data,n,week,path,server,run,activeId,previous){
   '<button data-crew aria-label="인원 직접 변경, 현재 '+n+'명">'+n+'명 ▾</button>'+
   '<button data-step="1" aria-label="한 명 추가" '+(n===100?'disabled':'')+'>+</button></div></div>';
  const mode=run.split?'팀마다 별도 방':server?'팰월드 전용 서버 허용':'기본 모드';
- const ledger='<div class="lineup"><h2>'+heading+'</h2><p>'+(run.bySize?'취향 일치가 없어 인원 기준으로 추천해요.':'취향 일치 '+ranked.length+'개 / 인원 충족 '+all.length+'개')+' · '+mode+'</p>'+
+ const ledger='<div class="lineup"><div class="citation">'+data.dates[week]+' · 출처 <a href="'+data.url+'" target="_blank" rel="noopener">GenRank.com 질문 원문 ↗</a></div><h2>'+heading+'</h2><p>'+(run.bySize?'취향 일치가 없어 인원 기준으로 추천해요.':'취향 일치 '+ranked.length+'개 / 인원 충족 '+all.length+'개')+' · '+mode+'</p>'+
   (ranked.length?rankingHead+ranked.map(line).join(''):'<div class="empty">'+(all.length?'일치하는 취향이 없어요.':'후보 중 이 인원을 지원하는 게임이 없어요.')+'</div>')+
   (none.length?'<details '+(!ranked.length?'open':'')+'><summary>순위 밖 · 취향이 겹치지 않는 '+none.length+'개</summary>'+none.map(g=>line(g,-1)).join('')+'</details>':'')+
   '<p class="fine">측정 주 '+data.dates[week]+' · 출처 <a href="'+data.url+'" target="_blank" rel="noopener">GenRank.com ↗</a><br>한국 Steam 기본판 1개 · '+priceDate+' 기준<br>할인 변동 가능 · 서버 요금과 친구 패스 별도</p></div>';

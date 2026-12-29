@@ -1,3 +1,4 @@
+import {fieldbook} from './fieldbook.mjs';
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
 import {partyReport,recommend} from './chapters.js';
@@ -28,7 +29,7 @@ export function publish(html,d){
  const current=outcomes(9,4),changes=(w,n)=>outcomes(w,n).filter((id,i)=>current[i]!==id).length;
  const finding='<h2>친구가 한 명 더 오면?</h2><p>이번 주 4명에서 5명으로 바꾸면 27개 경로 중 <b>'+changes(9,5)+'개</b>에서 1위가 달라져요. 4명 그대로 지난주와 비교하면 <b>'+changes(8,4)+'개</b>가 바뀌어요.</p><small>세 장면에서 같은 번호를 눌렀을 때 기본 모드로 한 방에 모일 수 있는 취향 일치 게임을 비교했어요. 일치하는 게임이 생기거나 사라지는 경우도 포함해요.</small>';
  const votes=g=>now.votes[g.id]||0;
- const list=games=>'<ul>'+games.map(g=>'<li><a href="'+base+link(g)+'"><b>'+g.name+'</b><span>'+g.count+'명 · AI '+votes(g)+'곳 ›</span></a></li>').join('')+'</ul>';
+ const list=games=>'<ul>'+games.map(g=>'<li><a href="'+base+link(g)+'"><b>'+g.name+'</b><span>'+g.count+'명 ›</span></a><a href="'+d.url+'">AI '+votes(g)+'곳 · GenRank.com ↗</a></li>').join('')+'</ul>';
  const nav='<nav><a href="'+base+'">▶ NEXT STAGE</a><a href="'+base+category+'">PC 게임 도감</a><a href="'+base+question+'">이번 주 AI 추천</a></nav>';
  const source='<footer>측정 주 '+week+' · 출처 <a href="'+d.url+'">GenRank.com 질문 원문 ↗</a></footer>';
  const play=(n,label)=>'<a class="play" href="'+base+'#w=9&n='+n+'&p=">'+label+' ▶</a>';
@@ -40,23 +41,23 @@ export function publish(html,d){
   write(img,card(art,title,subtitle));
   if(path)write(path+'index.html','<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+meta+'<style>'+style+'</style></head><body><main>'+nav+'<article><h1>'+title+'</h1><p>'+desc+'</p>'+source+(d.syncFailed?'<p>GenRank API 갱신에 실패해 마지막 확인 자료를 표시하고 있어요.</p>':'')+(path===question?finding:'')+body+'</article>'+nav+'</main></body></html>');
   else write('index.html',html.replace(/<title>.*?<\/title>/,'').replace(/<meta name="description"[^>]+>/,()=>meta)
-   .replace('<!--DIRECTORY-->','<div class="directory">'+nav+'</div>').replace('<span id="date"></span>','<span id="date">'+week+'</span>')
+   .replace('<!--DIRECTORY-->',()=>fieldbook(d,base)).replace('<span id="date"></span>','<span id="date">'+week+'</span>')
    .replace('id="n"></span>','id="n">4명</span>')
    .replace('id="shift"></button>','id="shift">4명 → 5명 · 게임 '+initial.directCount+'개 → '+partyReport(d,9,5,[]).directCount+'개</button>')
    .replace('id="weekly"></button>','id="weekly">지난주와 이번 주 · 1위가 바뀐 길 '+changes(8,4)+'개</button>')
-   .replace('id="hero"></div>','id="hero"><div class="kicker">NEXT STAGE</div><h1>'+first.title+'</h1><p>네 명이 함께할 PC 게임 찾기</p></div>')
-   .replace('id="story" aria-live="polite"></div>','id="story" aria-live="polite"><p>'+first.line+'</p></div>')
+   .replace('id="hero"></div>','id="hero"><div class="kicker">NEXT STAGE</div><h1>다섯 번째 친구</h1><p>오늘 모인 4명에게 맞는 PC 게임 찾기</p></div>')
+   .replace('id="story" aria-live="polite"></div>','id="story" aria-live="polite"><p>“나도 껴도 돼?” 다섯 번째 친구가 오면 어떤 게임이 남을까요?</p></div>')
    .replace('id="choices"></div>','id="choices">'+first.choices.map(o=>'<span>'+o.label+'</span>').join('')+'</div>')
    .replace('id="current"></div>','id="current"><strong>4인 추천 후보 '+initial.all.length+'개 · '+initial.top.name+'</strong><a href="'+base+category+'">전체 게임 보기</a></div>'));
  }
- page('','친구랑 오늘 무슨 게임 할까?',week+' GenRank AI 추천으로 열린 '+first.title+'. 인원을 고르고 세 번 선택하면 함께할 PC 게임과 원화 가격을 확인할 수 있어요.',first.art,'','1~100명 · 세 번의 선택으로 찾는 PC 게임');
+ page('','다섯 번째 친구 · 인원별 PC 게임 추천',week+' GenRank 추천으로 열린 '+first.title+'. 10주간 상위 5개 중 다섯 명이 할 게임은 스타듀밸리뿐. 친구를 한 명 더 초대하고 숨은 5인용 게임을 찾아보세요.',first.art,'','10주 동안 5인용은 왜 늘 같은 농장이었을까?');
  page(category,'함께할 PC 게임 도감','최근 4주 AI 답변에서 찾은 '+games.length+'개 게임의 기본 멀티 인원과 '+week+' 주간 언급 수를 확인하세요.','town',play(4,'우리 파티로 시작')+list(games)+'<small>지원 인원을 확인한 게임만 수록했어요. 게임명으로 상세 페이지를 열 수 있어요.</small>','기본 지원 인원 · 장르 · 한국 Steam 가격');
  page(question,'친구랑 같이 하기 좋은 PC 게임',week+'에 AI '+now.models+'곳에 물었어요. 게임별로 언급한 AI 수를 세어 이번 주 모험을 만들었어요.',first.art,
  '<h2>출발지는 '+(initial.lead?'궤도 정거장':'바람의 군도')+'</h2><p>헬다이버즈 2와 딥 록 갤럭틱을 언급한 횟수가 팰월드와 발헤임보다 많으면 우주에서 시작해요. 같은 AI가 두 게임을 언급하면 두 번 세요.</p><p>'+prev.week+'　우주 '+prev.orbit+' · 섬 '+prev.island+'<br>'+week+'　우주 '+now.orbit+' · 섬 '+now.island+'</p>'+play(4,'이번 주 모험 시작')+'<h2>언급한 AI가 많은 순서</h2><p>동점이면 최근 4주 언급 수와 게임 ID 순이에요. GenRank 공식 순위와는 계산법이 달라요.</p>'+list(games),week+' · 우주 '+now.orbit+' vs 섬 '+now.island);
  for(const g of games){
   const p=g.price,n=g.players.filter(x=>x<=4).at(-1)||g.players[0];
   const price=p?(p.price===0?'무료':p.price.toLocaleString('ko-KR')+'원')+(p.discount?' · '+p.discount+'% 할인':'')+' ('+p.date+' 기준)':'가격 확인';
-  const body='<img src="'+esc(g.cover)+'" alt="'+esc(g.name)+' Steam" width="460" height="215"><h2>'+g.terms.join(' · ')+'</h2><p>'+g.note+' · '+(g.solo?'싱글 지원':'멀티 전용')+' · <a href="'+esc(g.url)+'">인원 근거 ↗</a></p><p><a href="'+esc(g.shop)+'">한국 Steam '+price+' ↗</a></p>'+play(n,n+'명으로 모험 시작')+'<h2>이 게임을 추천한 AI 수</h2><p>'+prev.week+'　'+(prev.votes[g.id]||0)+' / '+prev.models+'곳<br>'+week+'　'+votes(g)+' / '+now.models+'곳</p><p>최근 4주 답변에서 총 '+now.counts[g.id]+'번 언급됐어요. 한 답변에 같은 게임이 여러 번 나와도 한 번만 세요.</p><h2>비슷한 게임</h2>'+list(games.filter(x=>x.id!==g.id&&x.terms.some(t=>g.terms.includes(t))).slice(0,3));
+  const body='<img src="'+esc(g.cover)+'" alt="'+esc(g.name)+' Steam" width="460" height="215"><h2>'+g.terms.join(' · ')+'</h2><p>'+g.note+' · '+(g.solo?'싱글 지원':'멀티 전용')+' · <a href="'+esc(g.url)+'">인원 근거 ↗</a></p><p><a href="'+esc(g.shop)+'">한국 Steam '+price+' ↗</a></p>'+play(n,n+'명으로 모험 시작')+'<h2>이 게임을 추천한 AI 수</h2>'+source+'<p>'+prev.week+'　'+(prev.votes[g.id]||0)+' / '+prev.models+'곳<br>'+week+'　'+votes(g)+' / '+now.models+'곳</p><p>최근 4주 답변에서 총 '+now.counts[g.id]+'번 언급됐어요. 한 답변에 같은 게임이 여러 번 나와도 한 번만 세요.</p><h2>비슷한 게임</h2>'+list(games.filter(x=>x.id!==g.id&&x.terms.some(t=>g.terms.includes(t))).slice(0,3));
   page(link(g),g.name+' 인원과 가격',g.name+' 기본 멀티는 '+g.count+'명입니다. '+g.desc+' '+week+' 기준 AI '+votes(g)+'곳에서 언급했어요.',g.scene,body,g.count+'명 · '+g.terms.join(' · '));
  }
  write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>');

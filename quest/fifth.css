@@ -1,0 +1,176 @@
+/* Expedition journal. Keep the evidence in the document, outside the playable stage. */
+#scoutSource,#expedition:not([hidden]),#book,.clue,.atlas>div,.bookLinks{display:flex;align-items:center;gap:12px}
+#scoutSource{justify-content:space-between;font-size:13px;margin:-6px 0 3px}
+#traceBook{color:var(--accent);font-size:14px}
+.proofLink,.citation a,#fieldbook a:not(.gold){text-underline-offset:4px;color:var(--glow)}
+#scoutSource a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
+#story:has(#join){display:flex;align-items:center;gap:16px}
+#join{font-size:16px;white-space:nowrap;padding:8px 18px;clip-path:var(--shape)}
+.prologue:has(#join) .portrait{animation:knock 3s steps(4) infinite}
+@keyframes knock{5%,15%{transform:translateY(-4px)}0%,10%,20%,100%{transform:translateY(0)}}
+#book{width:100%;justify-content:flex-end;color:var(--glow);font-size:14px}
+#mission:not([hidden]){position:absolute;right:4%;top:27px}
+.stamps{display:flex;gap:5px}
+.stamps i{width:11px;height:11px;box-shadow:inset 0 0 0 2px var(--rim);background:var(--ink);transform:rotate(45deg)}
+.stamps .got{background:var(--accent);box-shadow:0 0 0 1px var(--glow)}
+.unseen{color:var(--text);font-size:12px;font-weight:650}
+#expedition:not([hidden]){margin-top:14px;border:2px solid var(--rim);padding:14px 18px;background:var(--surface);box-shadow:inset 0 0 0 3px var(--ink)}
+#expedition>div{flex:1}
+#expedition small,#expedition b,.clue small,.clue b{display:block}
+#expedition b{font-size:21px}
+#expedition small,.clue small{color:var(--glow)}
+.clue{width:100%;text-align:left;min-height:66px;border-bottom:1px solid var(--rim);padding:8px 3px}
+.clue:first-of-type{border-top:1px solid var(--rim)}
+.clue svg,.clue img{width:50px;height:36px;object-fit:contain}
+.clue span{flex:1}
+.clue strong{font-size:13px;color:var(--accent)}
+#panel #startUrl{width:100%;background:var(--ink);color:var(--text);font:inherit;line-height:1.55;padding:12px;resize:vertical;height:auto;min-height:190px;margin-bottom:10px;overflow-wrap:anywhere}
+#health button{margin-left:12px;text-decoration:underline}
+#health{max-height:75svh;overflow:auto}
+.citation{font-size:14px;color:var(--muted);line-height:1.65;padding:5px 0}
+#fieldbook{margin:26px auto 6vh;padding:clamp(16px,4vw,50px);border:2px solid var(--rim);background:var(--deck);box-shadow:inset 0 0 0 5px var(--ink);line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;scroll-margin-top:8px}
+.chapterMark{font-size:13px;font-weight:900;letter-spacing:.14em;color:var(--glow)}
+.chapterMark:not(:first-child){padding-top:36px;margin-top:34px;border-top:2px dotted var(--rim)}
+#fieldbook h2{font-size:clamp(21px,3vw,32px);line-height:1.3;margin:12px 0}
+#fieldbook p{max-width:850px;font-size:16px;margin:12px 0;color:var(--text)}
+#fieldbook b{color:var(--accent)}
+#fieldbook a{display:inline-flex;min-height:44px;align-items:center}
+.seatGrid,.notebook,.atlas,.discoverList{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.seatGrid{max-width:650px;gap:20px;margin:22px 0}
+.seatGrid>div{display:grid;grid-template-columns:1fr auto;align-items:center;background:var(--ink);padding:12px 18px;border:1px solid var(--rim)}
+.seatGrid>div>div{grid-area:2/1/3/3;margin:12px 0 5px}
+.seatGrid i{display:flex;gap:5px;margin-bottom:4px}
+.seatGrid s{flex:1;height:9px;background:var(--ridge);opacity:.55}
+.seatGrid .lit{background:var(--accent);opacity:1}
+.notebook details,.discoverList>div,.atlas>div{border-bottom:1px solid var(--rim);padding:4px 0}
+.notebook summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:700;min-height:44px;gap:10px}
+.notebook summary:after{content:'＋';color:var(--accent)}
+.notebook details[open] summary:after{content:'−'}
+.notebook ol{margin:0;padding-left:24px}
+.discoverList>div{display:flex;gap:0 14px;flex-wrap:wrap;align-items:center}
+.discoverList strong{margin-right:auto}
+.discoverList span,.atlas small{font-size:14px}
+#fieldbook .discoverList p{margin:0 0 12px;width:100%;font-size:15px}
+.atlas>div{justify-content:space-between}
+.atlas small{white-space:nowrap}
+.bookLinks{margin:20px 0;flex-wrap:wrap}
+#fieldbook .gold{margin-top:14px}
+@media(max-width:980px){
+ #mission:not([hidden]){position:static}
+ #book{justify-content:space-between}
+ #mission:not([hidden])+#choices{margin-top:2px}
+ .choice .unseen{font-size:11px}
+}
+@media(max-width:760px){
+ #scoutSource{font-size:12px;margin:-6px 1px 0;gap:4px}
+ #traceBook{font-size:12px}
+ #story:has(#join){justify-content:space-between;gap:4px}
+ #story:has(#join) .speaker{gap:8px}
+ #story:has(#join) small{font-size:11px;letter-spacing:0}
+ #join{font-size:14px;padding:8px 12px}
+ #mission:not([hidden]){margin-top:0}
+ #book{font-size:13px}
+ #game:not(.crowded) .vista{height:clamp(212px,29svh,282px)}
+ #game.prologue .hero{width:94%;top:9%}
+ .prologue .hero p{font-size:clamp(11px,3vw,14px)}
+ #game .choice{min-height:57px}
+ .weeks button,#controls button,#logo,#why,#partySizes button,#crew,#close{min-height:44px}
+ .tools button,#close{min-width:44px}
+ .weeks{padding:2px}
+ #expedition:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;padding:12px;gap:10px 6px}
+ #expedition>div{grid-column:1/-1}
+ #expedition b{font-size:18px}
+ #expedition .gold,#pitch{padding:7px;font-size:13px}
+ #fieldbook{padding:20px 16px}
+ #fieldbook p{font-size:15px}
+ .notebook,.atlas,.discoverList{grid-template-columns:minmax(0,1fr)}
+ .seatGrid{gap:9px}
+ .seatGrid>div{padding:9px;font-size:14px}
+ .clue{gap:8px}.clue svg,.clue img{width:34px}.clue b{font-size:14px}
+ .clue strong{font-size:12px}
+ .citation{font-size:13px}
+ .bookLinks{display:grid;gap:0}
+}
+@media(max-width:380px){
+ #story:has(#join) .portrait{display:none}
+ #game .choice{font-size:14px;padding:5px 9px;gap:8px}
+ #game .choice strong{font-size:11px}
+ #game .speaker p{font-size:14px}
+ #scoutSource,#traceBook{font-size:11px}
+ .tools{gap:4px}
+ .stamps{gap:4px}.stamps i{width:9px;height:9px}
+ #expedition .gold,#pitch{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.prologue:has(#join) .portrait{animation:none}}
+#scoutSource{padding:0 8px;background:var(--glass)}
+#game.prologue .hero{top:12%}
+#expedition a,#expedition button{white-space:normal;text-align:center}
+#story .speaker{min-width:0}
+#fieldbook{max-width:1050px}
+@media(max-width:760px){
+ main{display:flex;flex-direction:column}
+ main>header{order:-6}
+ main>#game{order:-5}
+ main>#expedition{order:-4}
+ main>#current{order:-3}
+ main>#scout{margin:12px 0 0;order:-2}
+ main>#scoutSource{margin:0 0 8px;order:-1}
+ #scoutSource{padding:0 4px}
+ #game.prologue .hero{top:9%}
+ #game.prologue .kicker{font-size:11px}
+ .prologue .hero h1{margin-top:10px}
+ #game:not(.crowded) .vista{height:clamp(204px,30svh,300px)}
+ #game .deck{padding:12px 12px 2px}
+ #controls{margin-top:3px}
+ .choice kbd{font-size:11px}
+ .clue span{overflow-wrap:anywhere}
+}
+@media(max-width:760px) and (max-height:710px){
+ #game:not(.crowded) .vista{height:190px}
+ #game .choice{min-height:50px}
+ #game #choices{gap:5px;margin-top:4px}
+ #game .speaker p{font-size:14px}
+ #game .deck{padding:8px 9px 0}
+ #game #story{min-height:54px}
+ #game .hero p{margin:0}
+ #game .hero h1{margin:6px 0 8px}
+ #game #squad i{max-width:37px}
+ #game #stageDots{top:8%}
+}
+@media(min-width:981px){
+ #mission:not([hidden]){max-width:37%}
+ #game:has(#book) #story{width:61%}
+}
+
+.weeks button,#controls button{min-height:44px}
+#pastFive{position:absolute;right:4%;bottom:1.5%}
+#pastProof{display:flex;align-items:center;gap:5px;font:bold 13px var(--pix);color:var(--text);text-shadow:0 2px var(--ink);min-height:44px}
+#pastProof i{width:15px;height:16px;background:var(--ink);border:2px solid var(--rim);box-shadow:0 2px var(--ink)}
+#pastProof .yes{background:var(--accent);border-color:var(--glow);box-shadow:inset 0 -4px #0002}
+#game .kicker{letter-spacing:.07em}
+#game #expedition:not([hidden]){border:0;box-shadow:none;background:none;padding:0;margin:10px 0 0;justify-content:flex-end}
+#game #expedition>div{display:none}
+#game #expedition .gold,#game #pitch{flex:1;min-height:46px;clip-path:var(--shape)}
+#game.ending #choices{margin-top:12px}
+@media(max-width:760px){
+ #pastFive{bottom:0;right:3%}
+ #pastProof{gap:3px;font-size:11px}
+ #pastProof i{width:10px;height:11px;border-width:1px}
+ #game #loc{bottom:0;min-height:44px;font-size:11px;gap:4px;left:3%}
+ #game #loc svg{width:13px}
+ #game #expedition:not([hidden]){margin:2px 0 10px}
+ #game.ending .choice{min-height:52px}
+ #game.ending #choices{gap:6px}
+ #game .kicker{font-size:11px}
+}
+@media(max-width:380px){
+ #game #loc{font-size:10px}
+ #game.prologue #loc svg{display:none}
+ #game #pastProof{font-size:10px}
+ #game .kicker{letter-spacing:0}
+}
+
+.now a.tag{display:inline-block;white-space:nowrap}
+@media(max-width:380px){#game.prologue .hero p{max-width:100%;letter-spacing:-.04em}.now strong{overflow-wrap:anywhere}}
+
+.prologue .hero a{pointer-events:auto;position:relative;text-decoration:none;color:var(--text)}.prologue .hero a:after{content:"";position:absolute;inset:-12px 0}.prologue .hero a:hover{text-decoration:underline}#story small a{color:inherit;text-underline-offset:3px}

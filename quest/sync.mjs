@@ -72,5 +72,10 @@ export async function sync(key,request=fetch){
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
  if(fs.existsSync('.env.local'))process.loadEnvFile('.env.local');
- await sync(process.env.GENRANK_API_KEY);
+ try{await sync(process.env.GENRANK_API_KEY)}
+ catch(err){
+  const issue=err.name==='TimeoutError'?'slow':/부족|누락|불일치/.test(err.message)?'empty':'failed';
+  if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,'issue='+issue+'\n');
+  console.error('GenRank sync:',issue);process.exitCode=1;
+ }
 }

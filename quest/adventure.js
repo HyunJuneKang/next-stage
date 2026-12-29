@@ -1,7 +1,4 @@
 (()=>{
- // Capture the untouched page before adding the party, URL choices or dialog contents.
- const startPage='<!doctype html>\n'+document.documentElement.outerHTML;
- let downloadURL;
  const $=id=>document.getElementById(id),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const paint=panorama($('land'),reduced);
  const link=(url,title)=>'<a target="_blank" rel="noopener" href="'+url+'">'+title+' ↗</a>';
@@ -102,7 +99,7 @@
     strip();record(entry,true);
    }else if(s)record(s);else study(true);
   };
-  if(guide&&guide.slice(0,path.length)!==path.join(''))guide=null;
+  if(guide&&guide.slice(0,path.length)!==path.join(''))guide=questId=null;
   if(guide&&path.length<3){
    const b=$('choices').children[+guide[path.length]];
    b.classList.add('guided');
@@ -112,8 +109,8 @@
  function pair(left,a,right,b){
   return '<div class="logPair">'+[[left,a],[right,b]].map(([label,g])=>'<div><small>'+label+'</small>'+storeThumb(g,true)+'<b>'+g.name+'</b></div>').join('')+'</div>';
  }
- function follow(code,count,w,allow){
-  transition(()=>{n=count;week=w;server=allow;path=[];guide=code;window.scrollTo({top:0,behavior:'instant'})},2);
+ function follow(code,count,w,allow,target=null){
+  transition(()=>{n=count;week=w;server=allow;path=[];questId=target;guide=code;window.scrollTo({top:0,behavior:'instant'})},2);
  }
  function study(weekly){
   const x=weekly?8:week,y=weekly?9:week,m=weekly?n:shifted();
@@ -211,11 +208,13 @@
  function draw(gameId,previous){
   run=partyReport(data,week,n,path,server);
   const {steps,chapter:l,all}=run;
+  if(!run.top){$('game').hidden=true;$('current').hidden=true;serviceState({...data,syncFailed:true,syncIssue:"empty"});return}
   const k=path.length,end=k===3;
+  if(questId&&guide===path.join('')&&end&&n===5&&!gameId)gameId=questId;
   selected=end&&gameId!==run.top?.id?run.ranked.find(g=>g.id===gameId):null;
   const top=selected||run.top;
   const place=selected?run.ranked.indexOf(selected)+1:1;
-  const art=end?(top?.scene||'forest'):l.art;
+  const art=end?(top?.scene||'forest'):!k&&n===5&&!server?'field':l.art;
   const [loc,area,accent,badge]=profiles[art];
   document.documentElement.style.setProperty('--accent',accent);
   $('game').dataset.scene=art;
@@ -238,12 +237,12 @@
   $('choices').innerHTML=end?
    stageCard(top?'순위와 가격 보기':'다른 방법 보기',top?run.ranked.length+'개 추천':'구출 미션','signal',0,'id="store"')+
    stageCard('다른 주와 비교하기',caption(17-week)+'와 비교','star',1,'id="other"')+
-   stageCard('친구에게 공유하기','사이트 공유','invite',2,'id="share"'):
+   stageCard(n===5&&!server?'다른 게임 찾기':'다섯 번째 친구','숨은 게임 도감','box',2,'id="share"'):
    l.choices.map((v,i)=>stageCard(v.label,(v.star?'★ ':'')+v.terms.join(' · '),v.icon,i,'data-choice="'+i+'"')).join('');
   if(end){
    $('store').onclick=()=>{if(!busy){fx.play('report');goToReport(!top)}};
    $('other').onclick=()=>{if(!busy){fx.play('compare');compare()}};
-   $('share').onclick=()=>{if(!busy){fx.play('share');share()}};
+   $('share').onclick=()=>{if(!busy){fx.play('share');journal()}};
   }
   $('back').disabled=!k;$('restart').disabled=!k&&!guide;
   $('date').textContent=data.dates[week].replaceAll('-','.');
@@ -266,7 +265,7 @@
    };
   }
   $('why').onclick=explain;
-  strip();paint(art);setUrl();
+  strip();mission(top,end,k);paint(art);setUrl();
  }
  function explain(){
   const {top,all}=run;
@@ -282,32 +281,11 @@
   const diff=r[0].top?.id===r[1].top?.id;
   const line=path.length?(diff?'같은 경로에서 두 주의 추천이 같아요.':'같은 선택 순서로 두 주의 추천이 달라져요.'):'첫 번째 선택부터 추천에 취향이 반영돼요.';
   show('지난주와 이번 주','<p>'+(run.split?run.split+' · ':'')+line+'</p>'+
-   '<div class="weekCards">'+r.map(({top,steps,lead,bySize},i)=>'<div class="row '+(8+i===week?'activeWeek':'')+'"><small>'+caption(8+i)+' · '+data.dates[8+i]+' · '+(lead?'궤도 정거장':'바람의 군도')+' · 우주 '+data.editions[8+i].orbit+' / 섬 '+data.editions[8+i].island+'</small><div class="weekPick"><a href="'+top.shop+'" target="_blank" rel="noopener">'+storeThumb(top,true)+'<span>'+top.name+'</span></a><small>AI '+top.votes+'곳 언급'+(bySize?' · 인원 우선':'')+'</small></div><p>'+(steps.map(s=>s.label).join(' → ')||'시작 지점')+'</p><button class="pill" data-go="'+(8+i)+'">'+(8+i===week?'현재 판 계속하기':'같은 경로로 이동')+'</button></div>').join('')+'</div>'+
+   '<div class="weekCards">'+r.map(({top,steps,lead,bySize},i)=>'<div class="row '+(8+i===week?'activeWeek':'')+'"><small>'+caption(8+i)+' · '+data.dates[8+i]+' · '+(lead?'궤도 정거장':'바람의 군도')+' · 우주 '+data.editions[8+i].orbit+' / 섬 '+data.editions[8+i].island+'</small><div class="weekPick"><a href="'+top.shop+'" target="_blank" rel="noopener">'+storeThumb(top,true)+'<span>'+top.name+'</span></a><small>AI '+top.votes+'곳 언급 '+link(data.url,'원문')+(bySize?' · 인원 우선':'')+'</small></div><p>'+(steps.map(s=>s.label).join(' → ')||'시작 지점')+'</p><button class="pill" data-go="'+(8+i)+'">'+(8+i===week?'현재 판 계속하기':'같은 경로로 이동')+'</button></div>').join('')+'</div>'+
    '<h3>출발 세계를 정하는 법</h3><p>헬다이버즈 2와 딥 록 갤럭틱의 AI 언급 수 합이 팰월드와 발헤임보다 크면 정거장, 같거나 작으면 섬에서 시작해요.</p><table><tr><th>게임</th><th>'+data.dates[8].slice(5)+'</th><th>'+data.dates[9].slice(5)+'</th></tr>'+
    data.games.filter(g=>['palworld','helldivers-2','valheim','deep-rock-galactic','phasmophobia'].includes(g.id)).map(g=>'<tr><td><a class="comparisonGame" href="'+g.shop+'" target="_blank" rel="noopener">'+storeThumb(g)+g.name+'</a></td><td>'+(data.editions[8].votes[g.id]||0)+'곳</td><td>'+(data.editions[9].votes[g.id]||0)+'곳</td></tr>').join('')+'</table><p>출처 '+link(data.url,'GenRank.com 질문')+' · 게임별 AI 언급 수</p>');
  }
- function share(){
-  const url=new URL(location.href);
-  url.search='';url.hash='';
-  const online=/^https?:$/.test(url.protocol)&&!['localhost','127.0.0.1','[::1]'].includes(url.hostname);
-  const faces=[0,1,2,3].map(i=>$('character'+i).innerHTML).join('');
-  show('친구에게 공유하기','<div class="inviteParty">'+faces+'</div><p>친구도 처음부터 세 번 골라볼 수 있어요.</p>'+
-   (online?'<input id="startUrl" aria-label="시작 링크" readonly><div class="buttons"><button class="gold" id="copy">링크 복사</button>'+(navigator.share?'<button class="pill" id="send">공유하기</button>':'')+'</div>':
-    '<p>로컬 버전이에요. HTML 파일을 저장해서 친구에게 보내 주세요.</p><a class="gold" id="saveGame" download="NEXT-STAGE.html">게임 파일 저장</a>'));
-  if(!online){
-   downloadURL??=URL.createObjectURL(new Blob([startPage],{type:'text/html;charset=utf-8'}));
-   $('saveGame').href=downloadURL;return;
-  }
-  $('startUrl').value=url.href;
-  $('copy').onclick=async()=>{
-   try{await navigator.clipboard.writeText(url.href);$('copy').textContent='복사했어요'}
-   catch{$('startUrl').select();$('copy').textContent='선택한 링크를 복사하세요'}
-  };
-  if($('send'))$('send').onclick=async()=>{
-   try{await navigator.share({title:'NEXT STAGE',text:'오늘 뭐 할까? 세 번 골라봐!',url:url.href})}
-   catch(e){if(e.name!=='AbortError')$('startUrl').select()}
-  };
- }
+ /*mission*/
  function goToReport(alternative=false){
   const section=alternative&&$('outcome').querySelector('.rescue')||$('outcome');
   section.scrollIntoView({block:'start',behavior:reduced?'instant':'smooth'});
@@ -337,7 +315,7 @@
   }
   if(b.hasAttribute('data-step')){
    const delta=Number(b.dataset.step);
-   if(!validCount(n+delta))return;
+   if(!validCount(n+delta))return;guide=questId=null;
    const previous={size:n,available:run.directCount};
    const y=b.getBoundingClientRect().top;
    n+=delta;server=server&&n>=5&&n<=32;
@@ -376,7 +354,7 @@
  $('panel').onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-review'))compare();
-  if(b.hasAttribute('data-go')){if(week===+b.dataset.go)modal.close();else transition(()=>week=+b.dataset.go)}
+  if(b.hasAttribute('data-go')){if(week===+b.dataset.go)modal.close();else transition(()=>{week=+b.dataset.go;guide=questId=null})}
   if(b.hasAttribute('data-count'))changeCount(+b.dataset.count);
  };
  $('crew').onclick=crew;
@@ -398,11 +376,11 @@
  }
  soundIcon();
  $('sound').onclick=()=>{fx.set(!fx.on);soundIcon();sound(1)};
- document.querySelectorAll('[data-week]').forEach(b=>b.onclick=()=>{if(+b.dataset.week!==week)transition(()=>week=+b.dataset.week,1)});
+ document.querySelectorAll('[data-week]').forEach(b=>b.onclick=()=>{if(+b.dataset.week!==week)transition(()=>{week=+b.dataset.week;guide=questId=null},1)});
  document.addEventListener('keydown',e=>{
   if(e.repeat||modal.open||busy||e.ctrlKey||e.metaKey||e.altKey)return;
   if(['1','2','3'].includes(e.key))$('choices').children[+e.key-1].click();
   if(e.key==='ArrowLeft'&&path.length){e.preventDefault();$('back').click()}
  });
- draw(params.get('game'));document.body.dataset.ready='true';$('game').classList.add('arrive');
+ draw(params.get('game'));document.body.dataset.ready='true';if(run.top)serviceState(data);$('game').classList.add('arrive');
 })();
